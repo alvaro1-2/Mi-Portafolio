@@ -206,6 +206,20 @@ nav .container {
     max-width: 100%;
 }
 
+@media screen and (max-width: 768px) {
+    .hero-image img {
+        width: 60%; /* Reduce el ancho al 60% */
+        max-width: 300px; /* Máximo ancho en móviles */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hero-image img {
+        width: 50%; /* Reduce aún más el ancho en pantallas pequeñas */
+        max-width: 200px; /* Ajusta el máximo ancho */
+    }
+}
+
 .hero-image img:hover {
     transform: rotateY(0deg);
 }
