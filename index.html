@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Alvaro Mejorado</title>
+    <link rel="icon" href="./IMAGES/hero-image.png" type="image/x-icon">
+    <!-- Vinculación de CSS y librerías -->
+    <link rel="stylesheet" href="./CSS/style.css">
+    <!-- Fuente personalizada -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Encabezado con navegación -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="#inicio">Alvaro</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="typing-animation"><span class="typed-text"></span><span class="cursor">&nbsp;</span></h1>
+                <p class="fade-in-text">Diseñador e Informático apasionado por la tecnología y la creatividad.</p>
+                <a href="#proyectos" class="btn">Ver Mis Proyectos</a>
+            </div>
+            <div class="hero-image">
+                <img src="./IMAGES/hero-image.png" alt="Imagen de Alvaro trabajando">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre mí -->
+    <section id="sobre-mi" class="sobre-mi">
+        <div class="container">
+            <div class="sobre-mi-text">
+                <h2>Sobre mí</h2>
+                <p>Soy un profesional apasionado con experiencia en <span class="highlight">desarrollo web</span>, uso avanzado de <span class="highlight">Python</span>, <span class="highlight">Linux</span>, manejo de APIs de IA, <span class="highlight">Git</span>, GitHub y herramientas ofimáticas. Mi objetivo es seguir aprendiendo y aportar soluciones innovadoras y eficientes en el ámbito tecnológico.</p>
+                <a href="#contacto" class="btn">Contáctame</a>
+            </div>
+            <div class="sobre-mi-image">
+                <img src="./IMAGES/sobre-mi.jpg" alt="Imagen de Alvaro">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Proyectos -->
+    <section id="proyectos" class="proyectos">
+        <div class="container">
+            <h2>Proyectos Destacados</h2>
+            <div class="proyectos-galeria">
+                <!-- Proyecto 1 -->
+                <div class="proyecto">
+                    <img src="./IMAGES/proyecto1.jpg" alt="Proyecto 1">
+                    <div class="proyecto-info">
+                        <h3>Chatbot Avanzado de Formulas de Algebra</h3>
+                        <p>Este proyecto es un chatbot de Telegram diseñado para proporcionar fórmulas de álgebra en formato de imágenes de manera rápida y sencilla. Los usuarios pueden interactuar a través de botones intuitivos que permiten navegar entre distintas opciones, facilitando el acceso a las fórmulas necesarias para resolver problemas matemáticos.
+                        </p>
+                        <a href="#" class="btn ver-mas" data-proyecto="1">Ver más</a>
+                    </div>
+                </div>
+                <!-- Proyecto 2 -->
+                <div class="proyecto">
+                    <img src="./IMAGES/proyecto2.jpg" alt="Proyecto 2">
+                    <div class="proyecto-info">
+                        <h3>Nutrición Saludable: El Juego de Hábitos Alimenticios Divertidos</h3>
+                        <p>Nutrición Saludable es un juego interactivo desarrollado con Pygame que combina diversión y aprendizaje para promover hábitos alimenticios saludables. El jugador controla un personaje que debe recoger alimentos saludables, como frutas y verduras, mientras evita los alimentos no tan nutritivos, como galletas y croissants. El objetivo es obtener la mayor puntuación posible seleccionando las mejores opciones alimenticias.</p>
+                        <a href="#" class="btn ver-mas" data-proyecto="2">Ver más</a>
+                    </div>
+                </div>
+                <!-- Proyecto 3 -->
+                <div class="proyecto">
+                    <img src="./IMAGES/proyecto3.jpg" alt="Proyecto 3">
+                    <div class="proyecto-info">
+                        <h3>Paucartambo: Un Pueblo con Encanto y Reconocimiento Internacional</h3>
+                        <p>Paucartambo, reconocido como uno de los 'Mejores Pueblos Turísticos del Mundo' por la Organización Mundial del Turismo en 2023, es un destino que destaca por su autenticidad cultural, tradiciones vivas, y compromiso con la sostenibilidad. Este reconocimiento internacional refleja los esfuerzos de la comunidad para preservar su rica historia y patrimonio arquitectónico, ofreciendo a los visitantes una experiencia única en un entorno de turismo responsable.</p>
+                        <a href="#" class="btn ver-mas" data-proyecto="3">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales de Proyectos -->
+    <!-- Modal Proyecto 1 -->
+    <div id="modal-proyecto-1" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="modal-proyecto-1">&times;</span>
+            <h2>Chatbot de Matemáticas para Telegram</h2>
+            <p>
+                Este proyecto es un avanzado chatbot de matemáticas diseñado para Telegram, desarrollado utilizando el framework 
+                <strong>python-telegram-bot</strong>. El chatbot permite a los usuarios explorar conceptos matemáticos a través de menús interactivos 
+                y obtener respuestas dinámicas en formato de texto o imágenes, con un enfoque especial en el aprendizaje de Álgebra.
+            </p>
+            
+            <h3>Características Técnicas del Proyecto</h3>
+            <ul>
+                <li>
+                    <strong>Interacción:</strong> Uso de <code>InlineKeyboardMarkup</code> para crear botones dinámicos que permiten a los usuarios navegar 
+                    por menús de opciones en las áreas de Álgebra, Trigonometría, Aritmética y Geometría.
+                </li>
+                <li>
+                    <strong>Respuestas Visuales:</strong> Generación y envío de imágenes relacionadas con los temas matemáticos seleccionados, almacenadas 
+                    en la carpeta <code>images</code>.
+                </li>
+                <li>
+                    <strong>Extensibilidad:</strong> Estructura modular que permite agregar nuevas áreas temáticas o expandir las existentes con facilidad.
+                </li>
+                <li>
+                    <strong>Manejo de Errores:</strong> Implementación de un sistema robusto de registro de errores utilizando la biblioteca <code>logging</code>, 
+                    con mensajes detallados en caso de fallos.
+                </li>
+                <li>
+                    <strong>Elementos Creativos:</strong> Función dedicada a interactuar con el Señor Meeseeks de "Rick and Morty", 
+                    proporcionando frases divertidas y motivadoras para enriquecer la experiencia del usuario.
+                </li>
+                <li>
+                    <strong>Optimización:</strong> Uso de un bucle de reinicio automático para garantizar la disponibilidad constante del bot, incluso si ocurre un error inesperado.
+                </li>
+            </ul>
+    
+            <h3>Estructura del Código</h3>
+            <p>
+                El proyecto está organizado de la siguiente manera:
+            </p>
+            <ul>
+                <li><strong>bot_algebra.py:</strong> Archivo principal que contiene toda la lógica del chatbot, incluyendo el manejo de comandos, botones y eventos.</li>
+                <li><strong>images:</strong> Carpeta donde se almacenan las imágenes utilizadas en las respuestas del bot.</li>
+                <li><strong>README.md:</strong> Documento con instrucciones para la instalación y ejecución del bot.</li>
+            </ul>
+    
+            <h3>Flujo de Funcionamiento</h3>
+            <ol>
+                <li>El usuario interactúa con el bot enviando el comando <code>/start</code>, que despliega el menú principal con opciones matemáticas.</li>
+                <li>Al seleccionar un área (por ejemplo, Álgebra), se despliega un submenú con temas específicos como "Ecuaciones" o "Sistemas de Ecuaciones".</li>
+                <li>El usuario selecciona un tema y el bot responde con explicaciones, imágenes o información relevante.</li>
+                <li>El usuario puede regresar al menú principal o navegar entre subtemas utilizando los botones proporcionados.</li>
+            </ol>
+    
+            <h3>Elementos Destacados</h3>
+            <p>
+                Una funcionalidad única de este chatbot es la integración del Señor Meeseeks, quien agrega un toque divertido a la interacción, 
+                utilizando frases icónicas del personaje y enviando imágenes relacionadas. Además, el bot está diseñado para ser fácilmente extensible, 
+                lo que permite añadir nuevas áreas matemáticas o funcionalidad avanzada.
+            </p>
+    
+            <h3>Requisitos</h3>
+            <ul>
+                <li>Python 3.9 o superior</li>
+                <li>Biblioteca <code>python-telegram-bot</code></li>
+                <li>Acceso a un token de bot proporcionado por BotFather de Telegram</li>
+            </ul>
+    
+            <h3>Conclusión</h3>
+            <p>
+                Este chatbot es una herramienta educativa y entretenida, diseñada para estudiantes, profesores y entusiastas de las matemáticas. 
+                Con una implementación robusta y una experiencia de usuario amigable, este proyecto es un ejemplo perfecto de cómo la tecnología 
+                puede ser utilizada para mejorar la educación.
+            </p>
+        </div>
+    </div>    
+    <!-- Modal Proyecto 2 -->
+    <div id="modal-proyecto-2" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="modal-proyecto-2">&times;</span>
+            <h2>Nutrición Saludable: Juego de Hábitos Alimenticios</h2>
+            <p>
+                <strong>Nutrición Saludable</strong> es un videojuego educativo desarrollado en Python utilizando la biblioteca 
+                <strong>Pygame</strong>. Este proyecto combina entretenimiento y aprendizaje, promoviendo hábitos alimenticios saludables a través de una mecánica interactiva que reta a los jugadores a diferenciar entre alimentos saludables y no saludables.
+            </p>
+            
+            <h3>Características Técnicas del Proyecto</h3>
+            <ul>
+                <li>
+                    <strong>Motor Gráfico:</strong> Pygame, utilizado para gestionar la pantalla, renderizar gráficos y manejar eventos del usuario, como teclas y colisiones.
+                </li>
+                <li>
+                    <strong>Estructura Modular:</strong> El proyecto está organizado en varios módulos independientes:
+                    <ul>
+                        <li><strong>main.py:</strong> Inicializa el juego, el bucle principal y las configuraciones básicas.</li>
+                        <li><strong>game.py:</strong> Clase principal encargada de la lógica del juego, incluyendo actualizaciones y eventos del usuario.</li>
+                        <li><strong>food.py:</strong> Gestiona los objetos de alimentos (saludables y no saludables) y sus comportamientos.</li>
+                        <li><strong>level.py:</strong> Controla las pantallas de transición y la lógica entre niveles.</li>
+                        <li><strong>player.py:</strong> Gestiona las acciones del personaje principal.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Recursos Multimedios:</strong> Todos los elementos gráficos y sonoros están organizados en la carpeta <code>assets</code>, divididos en:
+                    <ul>
+                        <li><strong>images/:</strong> Contiene sprites de alimentos, fondos y botones para la interfaz.</li>
+                        <li><strong>sounds/:</strong> Incluye música de fondo y efectos de sonido para mejorar la experiencia del usuario.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Resolución:</strong> La pantalla del juego está configurada con un tamaño fijo de 800x600 píxeles, ofreciendo una experiencia visual clara y accesible.
+                </li>
+                <li>
+                    <strong>Música de Fondo:</strong> Un archivo MP3 reproducido en bucle desde la carpeta <code>assets/sounds</code>, gestionado por <code>pygame.mixer</code>.
+                </li>
+                <li>
+                    <strong>FPS:</strong> El juego está diseñado para ejecutarse a 60 fotogramas por segundo (FPS), garantizando un rendimiento fluido y estable.
+                </li>
+                <li>
+                    <strong>Colisiones:</strong> Implementadas para verificar si el jugador recoge alimentos saludables o no saludables, actualizando dinámicamente la puntuación y las vidas restantes.
+                </li>
+            </ul>
+            
+            <h3>Funcionamiento del Juego</h3>
+            <p>
+                El bucle principal de <code>main.py</code> coordina todas las funciones del juego. Este bucle:
+                <ul>
+                    <li>Inicializa Pygame y configura la pantalla.</li>
+                    <li>Reproduce música de fondo y maneja errores relacionados con recursos faltantes.</li>
+                    <li>Gestiona eventos del usuario, como el movimiento del personaje y el cierre de la ventana.</li>
+                    <li>Actualiza los objetos del juego, incluyendo el movimiento de los alimentos y la lógica de colisiones.</li>
+                    <li>Redibuja todos los elementos gráficos en cada fotograma para mantener la interacción en tiempo real.</li>
+                    <li>Controla la tasa de fotogramas utilizando <code>pygame.time.Clock</code> para garantizar la fluidez.</li>
+                </ul>
+            </p>
+            
+            <h3>Objetivo y Propósito</h3>
+            <p>
+                El objetivo del proyecto es proporcionar un medio educativo y divertido para enseñar la importancia de una dieta equilibrada. 
+                Los jugadores deben recolectar alimentos saludables, como frutas y verduras, evitando aquellos no saludables, como galletas y croissants. 
+                Este enfoque gamificado es ideal para promover hábitos positivos en niños y adultos por igual.
+            </p>
+            
+            <h3>Conclusión</h3>
+            <p>
+                "Nutrición Saludable" es un excelente ejemplo de cómo los videojuegos pueden ser utilizados como herramientas educativas. 
+                Su diseño modular y enfoque en la interactividad aseguran que sea fácil de mantener, mejorar y adaptar a diferentes contextos. 
+                Este proyecto demuestra el poder de la programación y la creatividad para impactar positivamente en la sociedad.
+            </p>
+        </div>
+    </div>    
+    <!-- Modal Proyecto 3 -->
+    <div id="modal-proyecto-3" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="modal-proyecto-3">&times;</span>
+            <h2>Paucartambo: Pueblo Encanto</h2>
+            <p>
+                Este proyecto es un sitio web interactivo desarrollado para destacar a Paucartambo como uno de los "Mejores Pueblos Turísticos del Mundo", 
+                reconocido en 2023 por la Organización Mundial del Turismo (OMT). La página combina diseño atractivo, animaciones modernas y una estructura modular para ofrecer una experiencia única a los visitantes.
+            </p>
+            
+            <h3>Características Técnicas</h3>
+            <ul>
+                <li>
+                    <strong>Frontend:</strong> Construido en HTML5, CSS3 y JavaScript, utilizando el framework Bootstrap 5 para lograr un diseño responsive y consistente en diferentes dispositivos.
+                </li>
+                <li>
+                    <strong>Animaciones:</strong> Implementación de animaciones avanzadas con las bibliotecas <code>animate.css</code> y <code>AOS.js</code> (Animate On Scroll), lo que aporta transiciones suaves y atractivas para el usuario.
+                </li>
+                <li>
+                    <strong>Interactividad:</strong> Uso de JavaScript para manejar interacciones dinámicas, incluyendo menús desplegables, modales, botones de navegación y efectos parallax en las secciones clave.
+                </li>
+                <li>
+                    <strong>Multimedia:</strong> Integración de imágenes de alta calidad y archivos PDF descargables, como el documento oficial de reconocimiento, para enriquecer la experiencia informativa.
+                </li>
+                <li>
+                    <strong>Estructura Modular:</strong> El proyecto está dividido en diferentes páginas que incluyen "Lugares Históricos", "Lugares Turísticos" y "Danzas", cada una diseñada para destacar aspectos únicos de Paucartambo.
+                </li>
+                <li>
+                    <strong>Accesibilidad:</strong> Enlaces optimizados y botones de navegación que garantizan que los usuarios puedan explorar fácilmente el contenido.
+                </li>
+            </ul>
+            
+            <h3>Flujo del Sitio</h3>
+            <ol>
+                <li>El usuario accede a la página principal, que destaca el reconocimiento internacional de Paucartambo como "Pueblo con Encanto".</li>
+                <li>A través de la navegación superior, el usuario puede explorar secciones específicas:
+                    <ul>
+                        <li><strong>Lugares Históricos:</strong> Información detallada sobre sitios emblemáticos de Paucartambo.</li>
+                        <li><strong>Lugares Turísticos:</strong> Destinos destacados para los visitantes.</li>
+                        <li><strong>Danzas:</strong> Explicaciones sobre las tradiciones culturales más importantes.</li>
+                    </ul>
+                </li>
+                <li>El usuario puede descargar el documento oficial de reconocimiento en formato PDF desde la sección dedicada.</li>
+            </ol>
+            
+            <h3>Estructura del Código</h3>
+            <p>
+                La organización del proyecto se distribuye en carpetas claras y bien definidas:
+            </p>
+            <ul>
+                <li><strong>documentos:</strong> Contiene el archivo PDF del reconocimiento oficial.</li>
+                <li><strong>estilos:</strong> Archivos CSS personalizados para cada sección del sitio.</li>
+                <li><strong>imagenes:</strong> Recursos visuales optimizados para mantener la calidad y el rendimiento.</li>
+                <li><strong>scripts:</strong> Archivos JavaScript, incluyendo <code>toggle.js</code> para manejo de interacciones.</li>
+                <li><strong>index.html:</strong> Página principal que presenta el reconocimiento internacional y un resumen del contenido.</li>
+                <li><strong>lugares_historicos.html, lugares_turisticos.html y danzas.html:</strong> Páginas secundarias con contenido detallado sobre cada tema.</li>
+            </ul>
+            
+            <h3>Conclusión</h3>
+            <p>
+                El sitio web "Paucartambo: Pueblo Encanto" es una plataforma integral diseñada para promover y celebrar la riqueza cultural e histórica de este pueblo. 
+                Con una arquitectura optimizada y un diseño moderno, este proyecto no solo informa, sino que también atrae a turistas y curiosos a explorar la magia de Paucartambo.
+            </p>
+        </div>
+    </div>    
+
+    <!-- Sección Habilidades -->
+    <section id="habilidades" class="habilidades">
+        <div class="container">
+            <h2>Habilidades</h2>
+            <div class="habilidades-contenido">
+                <!-- Habilidad 1 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Desarrollo Web</h3>
+                    <p>Experto en HTML, CSS, JavaScript y frameworks modernos.</p>
+                </div>
+                <!-- Habilidad 2 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python Avanzado</h3>
+                    <p>Automatización de procesos, APIs de IA y desarrollo de aplicaciones de escritorio.</p>
+                </div>
+                <!-- Habilidad 3 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3>Linux</h3>
+                    <p>Administración de sistemas, comandos avanzados y configuración de servidores.</p>
+                </div>
+                <!-- Habilidad 4 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Bases de Datos</h3>
+                    <p>Gestión y diseño de bases de datos relacionales y no relacionales.</p>
+                </div>
+                <!-- Habilidad 5 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <h3>Control de Versiones</h3>
+                    <p>Git, GitHub para control de versiones y trabajo colaborativo.</p>
+                </div>
+                <!-- Habilidad 6 -->
+                <div class="habilidad">
+                    <div class="icono">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Ofimática</h3>
+                    <p>Dominio de Microsoft Office y Google Workspace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Blog -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <h2>Blog</h2>
+            <div class="blog-contenido">
+                <!-- Artículo 1 -->
+                <div class="articulo">
+                    <img src="./IMAGES/blog1.jpg" alt="Artículo 1">
+                    <h3>Consejos de Diseño UX</h3>
+                    <p>Aprende las mejores prácticas para crear experiencias de usuario impactantes.</p>
+                    <div class="articulo-completo">
+                        <p>Contenido completo del artículo "Consejos de Diseño UX". Aquí puedes agregar texto, imágenes y más información detallada.</p>
+                    </div>
+                    <a href="#" class="btn leer-mas">Leer más</a>
+                </div>
+                <!-- Artículo 2 -->
+                <div class="articulo">
+                    <img src="./IMAGES/blog2.jpg" alt="Artículo 2">
+                    <h3>Automatización con Python</h3>
+                    <p>Descubre cómo automatizar tareas repetitivas con Python.</p>
+                    <div class="articulo-completo">
+                        <p>Contenido completo del artículo "Automatización con Python". Aquí puedes agregar texto, imágenes y más información detallada.</p>
+                    </div>
+                    <a href="#" class="btn leer-mas">Leer más</a>
+                </div>
+                <!-- Artículo 3 -->
+                <div class="articulo">
+                    <img src="./IMAGES/blog3.jpg" alt="Artículo 3">
+                    <h3>Introducción al Machine Learning</h3>
+                    <p>Explora los conceptos básicos del Machine Learning y cómo aplicarlos.</p>
+                    <div class="articulo-completo">
+                        <p>Contenido completo del artículo "Introducción al Machine Learning". Aquí puedes agregar texto, imágenes y más información detallada.</p>
+                    </div>
+                    <a href="#" class="btn leer-mas">Leer más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <form id="contactoForm">
+                <input type="text" name="nombre" placeholder="Tu Nombre" required>
+                <input type="email" name="email" placeholder="Tu Email" required>
+                <textarea name="mensaje" placeholder="Tu Mensaje" rows="5" required></textarea>
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="social-media">
+            <a href="https://web.facebook.com/ALVARONELSONJ" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/nelson-alvaro-alvaro-2142a614b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/alvaro1-2" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://wa.me/+51900247055" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:nelsonalvaj@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>© 2024 Alvaro. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- GSAP Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/TextPlugin.min.js"></script>
+    <!-- Tu script personalizado -->
+    <script src="../JAVASCRIPT/script.js"></script>
+</body>
+</html>
