@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let charIndex = 0;
 
     function type() {
-        if (charIndex < textArray[0].length) {
+        if (typedTextSpan && charIndex < textArray[0].length) {
             typedTextSpan.textContent += textArray[0].charAt(charIndex);
             charIndex++;
             setTimeout(type, typingDelay);
@@ -26,18 +26,12 @@ document.addEventListener('DOMContentLoaded', function() {
     type();
 
     // Animación inicial para la sección Hero
-    gsap.from(".hero-content", {
-        duration: 1.5,
-        opacity: 0,
-        y: -50,
-        ease: "power2.out"
-    });
-    gsap.from(".hero-image img", {
-        duration: 1.5,
-        opacity: 0,
-        x: 100,
-        ease: "power2.out"
-    });
+    if (document.querySelector(".hero-content")) {
+        gsap.from(".hero-content", { duration: 1.5, opacity: 0, y: -50, ease: "power2.out" });
+    }
+    if (document.querySelector(".hero-image img")) {
+        gsap.from(".hero-image img", { duration: 1.5, opacity: 0, x: 100, ease: "power2.out" });
+    }
 
     // Animaciones para las secciones al hacer scroll con GSAP
     gsap.utils.toArray("section").forEach(section => {
@@ -58,123 +52,138 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Animaciones para los proyectos
-    gsap.from(".proyecto", {
-        scrollTrigger: {
-            trigger: ".proyectos-galeria",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        },
-        duration: 1,
-        opacity: 0,
-        y: 50,
-        stagger: 0.2,
-        ease: "power2.out"
-    });
+    if (document.querySelector(".proyectos-galeria")) {
+        gsap.from(".proyecto", {
+            scrollTrigger: {
+                trigger: ".proyectos-galeria",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 1,
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+    }
 
     // Animaciones para las habilidades
-    gsap.from(".habilidad", {
-        scrollTrigger: {
-            trigger: ".habilidades-contenido",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        },
-        duration: 1,
-        opacity: 0,
-        y: 50,
-        stagger: 0.2,
-        ease: "power2.out"
-    });
+    if (document.querySelector(".habilidades-contenido")) {
+        gsap.from(".habilidad", {
+            scrollTrigger: {
+                trigger: ".habilidades-contenido",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 1,
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+    }
 
     // Animaciones para los artículos del blog
-    gsap.from(".articulo", {
-        scrollTrigger: {
-            trigger: ".blog-contenido",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        },
-        duration: 1,
-        opacity: 0,
-        y: 50,
-        stagger: 0.2,
-        ease: "power2.out"
-    });
+    if (document.querySelector(".blog-contenido")) {
+        gsap.from(".articulo", {
+            scrollTrigger: {
+                trigger: ".blog-contenido",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 1,
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+    }
 
     // Animación de rotación en los iconos de habilidades al pasar el cursor
     document.querySelectorAll('.habilidad').forEach(habilidad => {
         habilidad.addEventListener('mouseenter', () => {
-            gsap.to(habilidad.querySelector('i'), {
-                rotationY: 360,
-                duration: 1,
-                ease: "power2.out"
-            });
+            const icon = habilidad.querySelector('i');
+            if (icon) {
+                gsap.to(icon, {
+                    rotationY: 360,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            }
         });
     });
 
     // Animación para el formulario de contacto
-    gsap.from(".contacto form", {
-        scrollTrigger: {
-            trigger: ".contacto",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        },
-        duration: 1,
-        opacity: 0,
-        y: 50,
-        ease: "power2.out"
-    });
+    if (document.querySelector(".contacto form")) {
+        gsap.from(".contacto form", {
+            scrollTrigger: {
+                trigger: ".contacto",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 1,
+            opacity: 0,
+            y: 50,
+            ease: "power2.out"
+        });
+    }
 
     // Efecto Parallax para la sección Hero
-    gsap.to(".hero-image img", {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true
-        }
-    });
+    if (document.querySelector(".hero-image img")) {
+        gsap.to(".hero-image img", {
+            yPercent: 20,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    }
 
     // Animación del menú hamburguesa y navegación
     const burgerIcon = document.querySelector('.burger');
     const navLinks = document.querySelector('.nav-links');
     const navLinksItems = document.querySelectorAll('.nav-links li');
 
-    burgerIcon.addEventListener('click', () => {
-        // Toggle navegación
-        navLinks.classList.toggle('nav-active');
+    if (burgerIcon && navLinks) {
+        burgerIcon.addEventListener('click', () => {
+            // Toggle navegación
+            navLinks.classList.toggle('nav-active');
 
-        // Animación de enlaces
-        navLinksItems.forEach((link, index) => {
-            if (link.style.animation) {
-                link.style.animation = '';
-            } else {
-                link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
-            }
+            // Animación de enlaces
+            navLinksItems.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+
+            // Animación del icono de hamburguesa
+            burgerIcon.classList.toggle('toggle');
         });
-
-        // Animación del icono de hamburguesa
-        burgerIcon.classList.toggle('toggle');
-    });
+    }
 
     // Animación para los enlaces de navegación al hacer clic (scroll suave)
-    const navItems = document.querySelectorAll('.nav-links a');
-
-    navItems.forEach(item => {
+    document.querySelectorAll('.nav-links a').forEach(item => {
         item.addEventListener('click', e => {
             e.preventDefault();
             const targetSection = document.querySelector(item.getAttribute('href'));
-            window.scrollTo({
-                top: targetSection.offsetTop - 60,
-                behavior: 'smooth'
-            });
-            // Cerrar menú en dispositivos móviles
-            if (navLinks.classList.contains('nav-active')) {
-                navLinks.classList.remove('nav-active');
-                burgerIcon.classList.remove('toggle');
-                navLinksItems.forEach(link => {
-                    link.style.animation = '';
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 60,
+                    behavior: 'smooth'
                 });
+                // Cerrar menú en dispositivos móviles
+                if (navLinks && navLinks.classList.contains('nav-active')) {
+                    navLinks.classList.remove('nav-active');
+                    if (burgerIcon) burgerIcon.classList.remove('toggle');
+                    navLinksItems.forEach(link => {
+                        link.style.animation = '';
+                    });
+                }
             }
         });
     });
@@ -200,18 +209,16 @@ document.addEventListener('DOMContentLoaded', function() {
     // Animación de cambio de color en los títulos de proyectos y artículos al pasar el cursor
     document.querySelectorAll('.proyecto-info h3, .articulo h3').forEach(title => {
         title.addEventListener('mouseenter', () => {
-            gsap.to(title, {
-                color: "#ffcc00",
-                duration: 0.3,
-                ease: "power2.out"
-            });
+            title.style.background = 'linear-gradient(135deg, #ffcc00 0%, #ff6a00 100%)';
+            title.style.webkitBackgroundClip = 'text';
+            title.style.webkitTextFillColor = 'transparent';
+            title.style.backgroundClip = 'text';
         });
         title.addEventListener('mouseleave', () => {
-            gsap.to(title, {
-                color: "#1e90ff",
-                duration: 0.3,
-                ease: "power2.out"
-            });
+            title.style.background = '';
+            title.style.webkitBackgroundClip = '';
+            title.style.webkitTextFillColor = '';
+            title.style.backgroundClip = '';
         });
     });
 
@@ -228,6 +235,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (modal) {
                 modal.style.display = 'block';
                 document.body.style.overflow = 'hidden'; // Evitar scroll del fondo
+                modal.setAttribute('tabindex', '-1');
+                modal.focus();
             }
         });
     });
@@ -262,6 +271,17 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const articulo = btn.closest('.articulo');
             const contenidoCompleto = articulo.querySelector('.articulo-completo');
+
+            // Cerrar otros artículos
+            document.querySelectorAll('.articulo.expanded').forEach(expanded => {
+                if (expanded !== articulo) {
+                    expanded.classList.remove('expanded');
+                    const cont = expanded.querySelector('.articulo-completo');
+                    if (cont) cont.style.display = 'none';
+                    const btnOtr = expanded.querySelector('.leer-mas');
+                    if (btnOtr) btnOtr.textContent = 'Leer más';
+                }
+            });
 
             if (articulo.classList.contains('expanded')) {
                 // Contraer el artículo
@@ -391,23 +411,40 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Animación de barras de habilidades al hacer scroll
+    document.querySelectorAll('.habilidad .skill-progress').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        ScrollTrigger.create({
+            trigger: bar,
+            start: 'top 90%',
+            onEnter: () => {
+                gsap.to(bar, { width: width, duration: 1.2, ease: 'power2.out' });
+            }
+        });
+    });
+
 });
 
 // Simular el envío del formulario de contacto
-document.getElementById("contactoForm").addEventListener("submit", function(event) {
-    event.preventDefault(); // Previene el envío real del formulario
+const contactoForm = document.getElementById("contactoForm");
+if (contactoForm) {
+    contactoForm.addEventListener("submit", function(event) {
+        event.preventDefault(); // Previene el envío real del formulario
 
-    // Obtener los valores del formulario
-    const nombre = document.querySelector('input[name="nombre"]').value;
-    const email = document.querySelector('input[name="email"]').value;
-    const mensaje = document.querySelector('textarea[name="mensaje"]').value;
+        // Obtener los valores del formulario
+        const nombre = document.querySelector('input[name="nombre"]').value;
+        const email = document.querySelector('input[name="email"]').value;
+        const mensaje = document.querySelector('textarea[name="mensaje"]').value;
 
-    // Mostrar los datos en la consola (simulación)
-    console.log(`Simulación de Envío: 
-        Nombre: ${nombre}, 
-        Email: ${email}, 
-        Mensaje: ${mensaje}`);
+        // Mostrar los datos en la consola (simulación)
+        console.log(`Simulación de Envío: 
+            Nombre: ${nombre}, 
+            Email: ${email}, 
+            Mensaje: ${mensaje}`);
 
-    // Mostrar un mensaje al usuario
-    alert("¡Gracias por tu mensaje! Esta es una simulación y no se envió realmente.");
-});
+        // Mostrar un mensaje al usuario
+        alert("¡Gracias por tu mensaje! Esta es una simulación y no se envió realmente.");
+        contactoForm.reset();
+    });
+}
