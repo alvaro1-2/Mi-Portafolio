@@ -1,450 +1,329 @@
-// script.js
+/* ============================================
+   MIDNIGHT TECH — Portfolio JavaScript
+   Nelson Alvaro — Cusco, Perú
+   ============================================ */
 
-// Envolvemos todo el código en DOMContentLoaded para asegurarnos de que el DOM esté completamente cargado
-document.addEventListener('DOMContentLoaded', function() {
-    // Registro de plugins de GSAP
-    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+document.addEventListener('DOMContentLoaded', function () {
+    gsap.registerPlugin(ScrollTrigger);
 
-    // Animación de escritura en el título principal
-    const typedTextSpan = document.querySelector(".typed-text");
-    const cursorSpan = document.querySelector(".cursor");
+    // ========== TYPING EFFECT ==========
+    const phrases = [
+        'Técnico en Desarrollo de Sistemas',
+        'Diseñador Gráfico',
+        'Soporte TI & Infraestructura',
+        'Administrador de Sistemas'
+    ];
+    const typedText = document.getElementById('typedText');
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
 
-    const textArray = ["¡Hola! Soy Alvaro"];
-    const typingDelay = 100;
-    const newTextDelay = 2000; // Delay entre textos
-    let charIndex = 0;
+    function typeEffect() {
+        if (!typedText) return;
+        const current = phrases[phraseIdx];
 
-    function type() {
-        if (typedTextSpan && charIndex < textArray[0].length) {
-            typedTextSpan.textContent += textArray[0].charAt(charIndex);
-            charIndex++;
-            setTimeout(type, typingDelay);
+        if (isDeleting) {
+            typedText.textContent = current.substring(0, charIdx - 1);
+            charIdx--;
+        } else {
+            typedText.textContent = current.substring(0, charIdx + 1);
+            charIdx++;
         }
-    }
 
-    // Iniciamos la animación de escritura
-    type();
+        let delay = isDeleting ? 40 : 80;
 
-    // Animación inicial para la sección Hero
-    if (document.querySelector(".hero-content")) {
-        gsap.from(".hero-content", { duration: 1.5, opacity: 0, y: -50, ease: "power2.out" });
-    }
-    if (document.querySelector(".hero-image img")) {
-        gsap.from(".hero-image img", { duration: 1.5, opacity: 0, x: 100, ease: "power2.out" });
-    }
-
-    // Animaciones para las secciones al hacer scroll con GSAP
-    gsap.utils.toArray("section").forEach(section => {
-        // Evitar animar la sección Hero, ya que ya está animada
-        if (!section.classList.contains('hero')) {
-            gsap.from(section, {
-                scrollTrigger: {
-                    trigger: section,
-                    start: "top 80%",
-                    toggleActions: "play none none reverse"
-                },
-                duration: 1,
-                opacity: 0,
-                y: 50,
-                ease: "power2.out"
-            });
+        if (!isDeleting && charIdx === current.length) {
+            delay = 2000;
+            isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            delay = 400;
         }
+
+        setTimeout(typeEffect, delay);
+    }
+    typeEffect();
+
+    // ========== HEADER SCROLL + PROGRESS ==========
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scrollProgress');
+
+    window.addEventListener('scroll', () => {
+        // Navbar scroll effect
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        // Scroll progress bar
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (window.scrollY / totalHeight) * 100;
+        scrollProgress.style.width = progress + '%';
     });
 
-    // Animaciones para los proyectos
-    if (document.querySelector(".proyectos-galeria")) {
-        gsap.from(".proyecto", {
-            scrollTrigger: {
-                trigger: ".proyectos-galeria",
-                start: "top 80%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power2.out"
-        });
-    }
+    // ========== ACTIVE NAV LINK ==========
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
 
-    // Animaciones para las habilidades
-    if (document.querySelector(".habilidades-contenido")) {
-        gsap.from(".habilidad", {
-            scrollTrigger: {
-                trigger: ".habilidades-contenido",
-                start: "top 80%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power2.out"
-        });
-    }
-
-    // Animaciones para los artículos del blog
-    if (document.querySelector(".blog-contenido")) {
-        gsap.from(".articulo", {
-            scrollTrigger: {
-                trigger: ".blog-contenido",
-                start: "top 80%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power2.out"
-        });
-    }
-
-    // Animación de rotación en los iconos de habilidades al pasar el cursor
-    document.querySelectorAll('.habilidad').forEach(habilidad => {
-        habilidad.addEventListener('mouseenter', () => {
-            const icon = habilidad.querySelector('i');
-            if (icon) {
-                gsap.to(icon, {
-                    rotationY: 360,
-                    duration: 1,
-                    ease: "power2.out"
+    function highlightNav() {
+        const scrollPos = window.scrollY + 200;
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute('id');
+            if (scrollPos >= top && scrollPos < top + height) {
+                navLinksAll.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
                 });
             }
         });
+    }
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+
+    // ========== MOBILE MENU ==========
+    const burger = document.getElementById('navBurger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
     });
 
-    // Animación para el formulario de contacto
-    if (document.querySelector(".contacto form")) {
-        gsap.from(".contacto form", {
-            scrollTrigger: {
-                trigger: ".contacto",
-                start: "top 80%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            ease: "power2.out"
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('active');
+            navLinks.classList.remove('active');
+            document.body.style.overflow = '';
         });
-    }
+    });
 
-    // Efecto Parallax para la sección Hero
-    if (document.querySelector(".hero-image img")) {
-        gsap.to(".hero-image img", {
-            yPercent: 20,
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            }
-        });
-    }
-
-    // Animación del menú hamburguesa y navegación
-    const burgerIcon = document.querySelector('.burger');
-    const navLinks = document.querySelector('.nav-links');
-    const navLinksItems = document.querySelectorAll('.nav-links li');
-
-    if (burgerIcon && navLinks) {
-        burgerIcon.addEventListener('click', () => {
-            // Toggle navegación
-            navLinks.classList.toggle('nav-active');
-
-            // Animación de enlaces
-            navLinksItems.forEach((link, index) => {
-                if (link.style.animation) {
-                    link.style.animation = '';
-                } else {
-                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
-                }
-            });
-
-            // Animación del icono de hamburguesa
-            burgerIcon.classList.toggle('toggle');
-        });
-    }
-
-    // Animación para los enlaces de navegación al hacer clic (scroll suave)
-    document.querySelectorAll('.nav-links a').forEach(item => {
-        item.addEventListener('click', e => {
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const targetSection = document.querySelector(item.getAttribute('href'));
-            if (targetSection) {
-                window.scrollTo({
-                    top: targetSection.offsetTop - 60,
-                    behavior: 'smooth'
-                });
-                // Cerrar menú en dispositivos móviles
-                if (navLinks && navLinks.classList.contains('nav-active')) {
-                    navLinks.classList.remove('nav-active');
-                    if (burgerIcon) burgerIcon.classList.remove('toggle');
-                    navLinksItems.forEach(link => {
-                        link.style.animation = '';
-                    });
-                }
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
     });
 
-    // Animaciones adicionales en botones al pasar el cursor
-    document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('mouseenter', () => {
-            gsap.to(btn, {
-                scale: 1.05,
-                duration: 0.3,
-                ease: "power2.out"
-            });
-        });
-        btn.addEventListener('mouseleave', () => {
-            gsap.to(btn, {
-                scale: 1,
-                duration: 0.3,
-                ease: "power2.out"
-            });
+    // ========== GSAP SCROLL ANIMATIONS ==========
+    // Hero entrance
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+        .from('.hero-badge', { opacity: 0, y: 20, duration: 0.6, delay: 0.2 })
+        .from('.hero-greeting', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
+        .from('.hero-name', { opacity: 0, y: 30, duration: 0.6 }, '-=0.3')
+        .from('.hero-typed', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
+        .from('.hero-desc', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
+        .from('.hero-cta', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
+        .from('.hero-stats', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
+        .from('.hero-image-wrapper', { opacity: 0, scale: 0.8, duration: 0.8 }, '-=0.8')
+        .from('.hero-sidebar a', { opacity: 0, x: -20, duration: 0.3, stagger: 0.1 }, '-=0.5')
+        .from('.hero-scroll', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3');
+
+    // Section headers
+    document.querySelectorAll('.section-header').forEach(header => {
+        gsap.from(header.children, {
+            scrollTrigger: { trigger: header, start: 'top 85%', toggleActions: 'play none none none' },
+            opacity: 0, y: 30, duration: 0.6, stagger: 0.15
         });
     });
 
-    // Animación de cambio de color en los títulos de proyectos y artículos al pasar el cursor
-    document.querySelectorAll('.proyecto-info h3, .articulo h3').forEach(title => {
-        title.addEventListener('mouseenter', () => {
-            title.style.background = 'linear-gradient(135deg, #ffcc00 0%, #ff6a00 100%)';
-            title.style.webkitBackgroundClip = 'text';
-            title.style.webkitTextFillColor = 'transparent';
-            title.style.backgroundClip = 'text';
-        });
-        title.addEventListener('mouseleave', () => {
-            title.style.background = '';
-            title.style.webkitBackgroundClip = '';
-            title.style.webkitTextFillColor = '';
-            title.style.backgroundClip = '';
+    // About section
+    gsap.from('.about-image', {
+        scrollTrigger: { trigger: '.about-grid', start: 'top 80%', toggleActions: 'play none none none' },
+        opacity: 0, x: -40, duration: 0.8
+    });
+    gsap.from('.about-content', {
+        scrollTrigger: { trigger: '.about-grid', start: 'top 80%', toggleActions: 'play none none none' },
+        opacity: 0, x: 40, duration: 0.8
+    });
+
+    // Timeline items
+    document.querySelectorAll('.timeline-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: { trigger: item, start: 'top 85%', toggleActions: 'play none none none' },
+            opacity: 0, x: -30, duration: 0.6, delay: i * 0.05
         });
     });
 
-    // Funcionalidad de los modales de Proyectos
-    const verMasBtns = document.querySelectorAll('.ver-mas');
-    const modals = document.querySelectorAll('.modal');
-    const closeBtns = document.querySelectorAll('.close');
-
-    verMasBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const proyectoId = btn.getAttribute('data-proyecto');
-            const modal = document.getElementById(`modal-proyecto-${proyectoId}`);
-            if (modal) {
-                modal.style.display = 'block';
-                document.body.style.overflow = 'hidden'; // Evitar scroll del fondo
-                modal.setAttribute('tabindex', '-1');
-                modal.focus();
-            }
+    // Skill items
+    document.querySelectorAll('.skill-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: { trigger: item, start: 'top 90%', toggleActions: 'play none none none' },
+            opacity: 0, y: 20, duration: 0.4, delay: (i % 3) * 0.1
         });
     });
 
-    // Funcionalidad para cerrar modales
-    closeBtns.forEach(btn => {
+    // Education cards
+    document.querySelectorAll('.edu-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
+            opacity: 0, y: 30, duration: 0.6, delay: i * 0.15
+        });
+    });
+
+    // Certification cards
+    document.querySelectorAll('.cert-card:not(.cert-hidden)').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none none' },
+            opacity: 0, scale: 0.95, duration: 0.4, delay: (i % 3) * 0.08
+        });
+    });
+
+    // Project cards
+    document.querySelectorAll('.project-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
+            opacity: 0, y: 40, duration: 0.6, delay: i * 0.1
+        });
+    });
+
+    // Contact section
+    gsap.from('.contact-form', {
+        scrollTrigger: { trigger: '.contact-grid', start: 'top 80%', toggleActions: 'play none none none' },
+        opacity: 0, x: -30, duration: 0.7
+    });
+    gsap.from('.contact-info', {
+        scrollTrigger: { trigger: '.contact-grid', start: 'top 80%', toggleActions: 'play none none none' },
+        opacity: 0, x: 30, duration: 0.7
+    });
+
+    // ========== SKILLS TABS ==========
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            const modalId = btn.getAttribute('data-close');
+            const tabId = btn.dataset.tab;
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanels.forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            const panel = document.getElementById('tab-' + tabId);
+            if (panel) {
+                panel.classList.add('active');
+                animateSkillBars(panel);
+            }
+        });
+    });
+
+    // ========== SKILL BARS ANIMATION ==========
+    function animateSkillBars(container) {
+        const fills = container.querySelectorAll('.skill-fill');
+        fills.forEach(fill => {
+            const width = fill.dataset.width;
+            fill.style.width = '0%';
+            setTimeout(() => {
+                fill.style.width = width + '%';
+            }, 100);
+        });
+    }
+
+    // Animate initial active tab on scroll
+    ScrollTrigger.create({
+        trigger: '.skills',
+        start: 'top 70%',
+        onEnter: () => {
+            const activePanel = document.querySelector('.tab-panel.active');
+            if (activePanel) animateSkillBars(activePanel);
+        },
+        once: true
+    });
+
+    // ========== CERTIFICATIONS TOGGLE ==========
+    const toggleBtn = document.getElementById('toggleCerts');
+    const hiddenCerts = document.querySelectorAll('.cert-hidden');
+    let certsExpanded = false;
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            certsExpanded = !certsExpanded;
+            hiddenCerts.forEach(cert => cert.classList.toggle('show'));
+            if (certsExpanded) {
+                toggleBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Mostrar menos';
+            } else {
+                toggleBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Ver todos los certificados';
+            }
+        });
+    }
+
+    // ========== PROJECT MODALS ==========
+    const openModalBtns = document.querySelectorAll('.open-modal');
+    openModalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.project-card');
+            const modalId = card.dataset.modal;
             const modal = document.getElementById(modalId);
             if (modal) {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto'; // Restaurar scroll
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
             }
         });
     });
 
-    // Cerrar el modal al hacer clic fuera del contenido
-    window.addEventListener('click', (e) => {
-        modals.forEach(modal => {
-            if (e.target == modal) {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto'; // Restaurar scroll
+    // Close modals
+    document.querySelectorAll('.modal-close').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.closest('.modal').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
             }
         });
     });
 
-    // Funcionalidad para expandir artículos al hacer clic en "Leer más"
-    const leerMasBtns = document.querySelectorAll('.leer-mas');
-
-    leerMasBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const articulo = btn.closest('.articulo');
-            const contenidoCompleto = articulo.querySelector('.articulo-completo');
-
-            // Cerrar otros artículos
-            document.querySelectorAll('.articulo.expanded').forEach(expanded => {
-                if (expanded !== articulo) {
-                    expanded.classList.remove('expanded');
-                    const cont = expanded.querySelector('.articulo-completo');
-                    if (cont) cont.style.display = 'none';
-                    const btnOtr = expanded.querySelector('.leer-mas');
-                    if (btnOtr) btnOtr.textContent = 'Leer más';
-                }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal.active').forEach(modal => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
             });
-
-            if (articulo.classList.contains('expanded')) {
-                // Contraer el artículo
-                gsap.to(contenidoCompleto, {
-                    height: 0,
-                    duration: 0.5,
-                    ease: "power2.inOut",
-                    onStart: () => {
-                        btn.textContent = 'Leer más';
-                    },
-                    onComplete: () => {
-                        articulo.classList.remove('expanded');
-                        contenidoCompleto.style.display = 'none';
-                    }
-                });
-            } else {
-                // Expandir el artículo
-                contenidoCompleto.style.display = 'block';
-                let fullHeight = contenidoCompleto.scrollHeight + 'px';
-
-                gsap.fromTo(contenidoCompleto,
-                    { height: 0 },
-                    {
-                        height: fullHeight,
-                        duration: 0.5,
-                        ease: "power2.inOut",
-                        onStart: () => {
-                            articulo.classList.add('expanded');
-                            btn.textContent = 'Leer menos';
-                        },
-                        onComplete: () => {
-                            contenidoCompleto.style.height = 'auto';
-                        }
-                    }
-                );
-            }
-        });
-    });
-
-    // Animación para los iconos de redes sociales en el footer
-    document.querySelectorAll('footer .social-media a').forEach(icon => {
-        icon.addEventListener('mouseenter', () => {
-            gsap.to(icon, {
-                y: -5,
-                duration: 0.3,
-                ease: "power2.out"
-            });
-        });
-        icon.addEventListener('mouseleave', () => {
-            gsap.to(icon, {
-                y: 0,
-                duration: 0.3,
-                ease: "power2.out"
-            });
-        });
-    });
-
-    // Animación de fondo en la sección Proyectos al hacer scroll
-    gsap.to(".proyectos", {
-        backgroundPosition: "50% 100%",
-        ease: "none",
-        scrollTrigger: {
-            trigger: ".proyectos",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
         }
     });
 
-    // Animaciones adicionales para hacer el sitio más dinámico
-    // Animación de parallax en las imágenes de los proyectos
-    gsap.utils.toArray('.proyecto img').forEach(img => {
-        gsap.to(img, {
-            yPercent: -20,
-            ease: "none",
-            scrollTrigger: {
-                trigger: img,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true
-            }
-        });
-    });
+    // ========== CONTACT FORM ==========
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nombre = this.querySelector('[name="nombre"]').value;
+            const email = this.querySelector('[name="email"]').value;
+            const asunto = this.querySelector('[name="asunto"]').value;
+            const mensaje = this.querySelector('[name="mensaje"]').value;
 
-    // Animación para los títulos de las secciones
-    gsap.utils.toArray('section h2').forEach(title => {
-        gsap.from(title, {
-            scrollTrigger: {
-                trigger: title,
-                start: "top 90%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: -30,
-            ease: "power2.out"
+            console.log('Formulario enviado:', { nombre, email, asunto, mensaje });
+            showToast(`¡Gracias ${nombre}! Tu mensaje ha sido recibido.`);
+            contactForm.reset();
         });
-    });
-
-    // Animación para los párrafos de las secciones
-    gsap.utils.toArray('section p').forEach(paragraph => {
-        gsap.from(paragraph, {
-            scrollTrigger: {
-                trigger: paragraph,
-                start: "top 85%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 30,
-            ease: "power2.out"
-        });
-    });
-
-    // Animación para los botones de las secciones
-    gsap.utils.toArray('section .btn').forEach(button => {
-        gsap.from(button, {
-            scrollTrigger: {
-                trigger: button,
-                start: "top 85%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            scale: 0.8,
-            ease: "back.out(1.7)"
-        });
-    });
-
-    // Animación de barras de habilidades al hacer scroll
-    document.querySelectorAll('.habilidad .skill-progress').forEach(bar => {
-        const width = bar.style.width;
-        bar.style.width = '0';
-        ScrollTrigger.create({
-            trigger: bar,
-            start: 'top 90%',
-            onEnter: () => {
-                gsap.to(bar, { width: width, duration: 1.2, ease: 'power2.out' });
-            }
-        });
-    });
-
+    }
 });
 
-// Simular el envío del formulario de contacto
-const contactoForm = document.getElementById("contactoForm");
-if (contactoForm) {
-    contactoForm.addEventListener("submit", function(event) {
-        event.preventDefault(); // Previene el envío real del formulario
+// ========== TOAST NOTIFICATION ==========
+function showToast(message) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
 
-        // Obtener los valores del formulario
-        const nombre = document.querySelector('input[name="nombre"]').value;
-        const email = document.querySelector('input[name="email"]').value;
-        const mensaje = document.querySelector('textarea[name="mensaje"]').value;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+    container.appendChild(toast);
 
-        // Mostrar los datos en la consola (simulación)
-        console.log(`Simulación de Envío: 
-            Nombre: ${nombre}, 
-            Email: ${email}, 
-            Mensaje: ${mensaje}`);
+    requestAnimationFrame(() => toast.classList.add('show'));
 
-        // Mostrar un mensaje al usuario
-        alert("¡Gracias por tu mensaje! Esta es una simulación y no se envió realmente.");
-        contactoForm.reset();
-    });
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
 }
