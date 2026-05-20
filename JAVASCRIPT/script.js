@@ -287,6 +287,36 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('active'); document.body.style.overflow = ''; } }));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; }); });
 
+    // ============ CV DOWNLOAD FEEDBACK ============
+    const dlBtn = document.getElementById('downloadCV');
+    if (dlBtn) {
+        dlBtn.addEventListener('click', function () {
+            const icon = this.querySelector('i');
+            const span = this.querySelector('span');
+            const originalHTML = span.innerHTML;
+            
+            // Visual feedback
+            icon.className = 'fas fa-spinner fa-spin';
+            span.innerHTML = 'Descargando...';
+            this.style.borderColor = 'var(--matrix)';
+            this.style.color = 'var(--matrix)';
+            
+            showToast('[↓] Descargando CV (~50MB). Por favor espera, el archivo es pesado.');
+            
+            // Restore button after 4 seconds
+            setTimeout(() => {
+                icon.className = 'fas fa-check';
+                span.innerHTML = '¡Descarga iniciada!';
+                this.style.borderColor = '';
+                this.style.color = '';
+                setTimeout(() => {
+                    icon.className = 'fas fa-download';
+                    span.innerHTML = originalHTML;
+                }, 3000);
+            }, 4000);
+        });
+    }
+
     // ============ CONTACT FORM ============
     const form = document.getElementById('contactForm');
     if (form) form.addEventListener('submit', function (e) {
