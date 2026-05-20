@@ -3,555 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nelson Alvaro | Desarrollador de Sistemas & Diseñador Gráfico</title>
-    <meta name="description" content="Portafolio profesional de Nelson J. Alvaro Alvaro — Técnico en Desarrollo de Sistemas de Información y Diseñador Gráfico. 6+ años de experiencia en TI, desarrollo web y diseño. Cusco, Perú.">
+    <title>Nelson Alvaro | Hacker & Developer</title>
+    <meta name="description" content="Nelson J. Alvaro Alvaro — Técnico en Desarrollo de Sistemas, Diseñador Gráfico y entusiasta de Ciberseguridad. CCNA · eJPT · OSCP. Cusco, Perú.">
     <link rel="icon" href="./IMAGES/hero-image.png" type="image/x-icon">
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="./CSS/style.css">
 </head>
 <body>
-    <!-- Scroll Progress Bar -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- Header -->
-    <header id="navbar">
-        <nav class="container">
-            <a href="#inicio" class="nav-logo">nelson<span>.dev</span></a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre-mi">Sobre mí</a></li>
-                <li><a href="#experiencia">Experiencia</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#certificaciones">Certificaciones</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-            <button class="nav-burger" id="navBurger" aria-label="Menú">
-                <span></span><span></span><span></span>
-            </button>
-        </nav>
+    <nav class="side-nav" id="sideNav">
+        <a href="#inicio" class="side-dot active" data-label="Inicio"></a>
+        <a href="#sobre-mi" class="side-dot" data-label="Sobre mí"></a>
+        <a href="#experiencia" class="side-dot" data-label="Experiencia"></a>
+        <a href="#habilidades" class="side-dot" data-label="Habilidades"></a>
+        <a href="#certificaciones" class="side-dot" data-label="Certificados"></a>
+        <a href="#proyectos" class="side-dot" data-label="Proyectos"></a>
+        <a href="#contacto" class="side-dot" data-label="Contacto"></a>
+    </nav>
+
+    <header id="topbar">
+        <a href="#inicio" class="logo"><i class="fas fa-terminal"></i> root@nelson</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menú"><span></span><span></span><span></span></button>
     </header>
 
+    <div class="fs-menu" id="fsMenu">
+        <nav class="fs-nav">
+            <a href="#inicio" class="fs-link"><span>01</span>Inicio</a>
+            <a href="#sobre-mi" class="fs-link"><span>02</span>Sobre mí</a>
+            <a href="#experiencia" class="fs-link"><span>03</span>Experiencia</a>
+            <a href="#habilidades" class="fs-link"><span>04</span>Habilidades</a>
+            <a href="#certificaciones" class="fs-link"><span>05</span>Certificaciones</a>
+            <a href="#proyectos" class="fs-link"><span>06</span>Proyectos</a>
+            <a href="#contacto" class="fs-link"><span>07</span>Contacto</a>
+        </nav>
+        <div class="fs-footer">
+            <p>nelsonalvaj@gmail.com</p>
+            <div class="fs-socials">
+                <a href="https://github.com/alvaro1-2" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/nelson-alvaro-alvaro-2142a614b" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/+51900247055" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
     <main>
-        <!-- ==================== HERO ==================== -->
+        <!-- HERO -->
         <section id="inicio" class="hero">
-            <div class="hero-bg">
-                <div class="hero-gradient hero-gradient-1"></div>
-                <div class="hero-gradient hero-gradient-2"></div>
-                <div class="hero-dots"></div>
-            </div>
-            <div class="container hero-layout">
-                <div class="hero-content">
-                    <div class="hero-badge">
-                        <span class="badge-pulse"></span>
-                        Disponibilidad Inmediata
+            <canvas id="matrixCanvas"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <div class="hero-label"><span class="label-line"></span> SYSTEM ONLINE — 2026</div>
+                    <h1 class="glitch" data-text="Nelson Alvaro">Nelson Alvaro</h1>
+                    <div class="hero-terminal">
+                        <span class="prompt">nelson@kali:~$</span>
+                        <span id="typedText"></span>
+                        <span class="blink">█</span>
                     </div>
-                    <h1>
-                        <span class="hero-greeting">Hola, soy</span>
-                        <span class="hero-name">Nelson Alvaro</span>
-                    </h1>
-                    <div class="hero-typed">
-                        <span class="typed-prefix">&gt;&nbsp;</span>
-                        <span class="typed-text" id="typedText"></span>
-                        <span class="typed-cursor">|</span>
+                    <p class="hero-desc">Profesional técnico con más de 6 años de experiencia en desarrollo de sistemas, diseño gráfico, soporte TI y ciberseguridad. Estudiando CCNA · eJPT · OSCP.</p>
+                    <div class="hero-btns">
+                        <a href="#proyectos" class="btn btn-matrix magnetic"><i class="fas fa-skull-crossbones"></i> <span>Ver Proyectos</span></a>
+                        <a href="./pdfs/Perfil.pdf" class="btn btn-ghost magnetic" target="_blank" rel="noopener"><i class="fas fa-download"></i> <span>Descargar CV</span></a>
                     </div>
-                    <p class="hero-desc">
-                        Profesional técnico con más de 6 años de experiencia en desarrollo de sistemas, 
-                        diseño gráfico y soporte TI. Formado en el Instituto Superior Tecnológico Khipu, 
-                        con sólida trayectoria en instituciones gubernamentales y empresas privadas.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#proyectos" class="btn btn-primary">
-                            <i class="fas fa-rocket"></i> Ver Proyectos
-                        </a>
-                        <a href="./pdfs/Perfil.pdf" class="btn btn-outline" target="_blank" rel="noopener">
-                            <i class="fas fa-download"></i> Descargar CV
-                        </a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="hero-stat">
-                            <span class="stat-value">6+</span>
-                            <span class="stat-label">Años Exp.</span>
-                        </div>
-                        <div class="hero-stat-divider"></div>
-                        <div class="hero-stat">
-                            <span class="stat-value">25+</span>
-                            <span class="stat-label">Certificados</span>
-                        </div>
-                        <div class="hero-stat-divider"></div>
-                        <div class="hero-stat">
-                            <span class="stat-value">8+</span>
-                            <span class="stat-label">Instituciones</span>
-                        </div>
+                    <div class="hero-counters">
+                        <div class="counter"><span class="counter-num" data-target="6">0</span><span class="counter-plus">+</span><small>Años Exp.</small></div>
+                        <div class="counter"><span class="counter-num" data-target="25">0</span><span class="counter-plus">+</span><small>Certificados</small></div>
+                        <div class="counter"><span class="counter-num" data-target="8">0</span><span class="counter-plus">+</span><small>Instituciones</small></div>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="hero-image-wrapper">
-                        <img src="./IMAGES/hero-image.png" alt="Nelson Alvaro — Desarrollador y Diseñador">
-                    </div>
+                <div class="hero-avatar">
+                    <div class="avatar-rings"><div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div></div>
+                    <img src="./IMAGES/hero-image.png" alt="Nelson Alvaro">
                 </div>
             </div>
-            <div class="hero-sidebar">
-                <a href="https://github.com/alvaro1-2" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/nelson-alvaro-alvaro-2142a614b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="mailto:nelsonalvaj@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://wa.me/+51900247055" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <div class="sidebar-line"></div>
-            </div>
-            <div class="hero-scroll">
-                <span>Scroll</span>
-                <div class="scroll-line"></div>
-            </div>
+            <div class="scroll-cta"><span>SCROLL</span><div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div></div>
         </section>
 
-        <!-- ==================== SOBRE MÍ ==================== -->
+        <!-- SOBRE MÍ -->
         <section id="sobre-mi" class="about">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-user"></i> Conóceme</span>
-                    <h2>Sobre Mí</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-image">
+                <div class="section-label"><span class="label-line anim-line"></span> 01 — WHOAMI</div>
+                <h2 class="section-title decode-text">Sobre Mí</h2>
+                <div class="about-layout">
+                    <div class="about-img float-anim">
                         <img src="./IMAGES/sobre-mi.jpg" alt="Nelson trabajando" loading="lazy">
+                        <div class="img-scanline"></div>
+                        <div class="img-glitch-overlay"></div>
                     </div>
-                    <div class="about-content">
-                        <p>
-                            Soy un profesional altamente capacitado en el área de <strong>desarrollo de sistemas de información</strong> 
-                            y tecnologías de la programación, con una sólida formación académica obtenida en el 
-                            <strong>Instituto Tecnológico Khipu</strong> en Cusco, Perú.
-                        </p>
-                        <p>
-                            He complementado mi educación con cursos especializados en <strong>diseño gráfico</strong>, 
-                            ciberseguridad, ciencia de datos y dominio avanzado de herramientas tecnológicas. 
-                            Me apasiona mantenerme actualizado en las últimas tendencias y aplicar mis conocimientos 
-                            para impulsar el éxito de cada proyecto.
-                        </p>
-                        <div class="about-details">
-                            <div class="detail-item">
-                                <i class="fas fa-user-tie"></i>
-                                <div><strong>Nombre</strong><span>Nelson J. Alvaro Alvaro</span></div>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div><strong>Ubicación</strong><span>Cusco, Paucartambo, Perú</span></div>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-envelope"></i>
-                                <div><strong>Email</strong><span>nelsonalvaj@gmail.com</span></div>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-phone"></i>
-                                <div><strong>Teléfono</strong><span>+51 900 247 055</span></div>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-language"></i>
-                                <div><strong>Idiomas</strong><span>Quechua (nativo), Español, Inglés</span></div>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-calendar-check"></i>
-                                <div><strong>Disponibilidad</strong><span>Inmediata</span></div>
-                            </div>
-                        </div>
-                        <div class="about-tags">
-                            <span class="tag">Desarrollo de Sistemas</span>
-                            <span class="tag">Diseño Gráfico</span>
-                            <span class="tag">Soporte TI</span>
-                            <span class="tag">Administración</span>
+                    <div class="about-body">
+                        <p>Soy un profesional altamente capacitado en <strong>desarrollo de sistemas de información</strong> y tecnologías de la programación, con formación del <strong>Instituto Tecnológico Khipu</strong> en Cusco, Perú.</p>
+                        <p>Actualmente enfocado en <strong>ciberseguridad ofensiva</strong>, estudiando <strong>CCNA, eJPT y OSCP</strong>. Me apasiona el hacking ético, la seguridad de redes y el pentesting.</p>
+                        <div class="about-data">
+                            <div class="data-row"><span>Nombre</span><span>Nelson J. Alvaro Alvaro</span></div>
+                            <div class="data-row"><span>Ubicación</span><span>Cusco, Paucartambo, Perú</span></div>
+                            <div class="data-row"><span>Email</span><span>nelsonalvaj@gmail.com</span></div>
+                            <div class="data-row"><span>Teléfono</span><span>+51 900 247 055</span></div>
+                            <div class="data-row"><span>Idiomas</span><span>Quechua · Español · Inglés</span></div>
+                            <div class="data-row"><span>Estado</span><span class="status-on"><i class="fas fa-circle blink-dot"></i> Disponible</span></div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== EXPERIENCIA ==================== -->
+        <!-- EXPERIENCIA -->
         <section id="experiencia" class="experience">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-briefcase"></i> Mi Trayectoria</span>
-                    <h2>Experiencia Laboral</h2>
-                </div>
-                <div class="timeline">
-                    <!-- 1 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-paint-brush"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">08/2025 — 03/2026</span>
-                            <h3>Diseñador Gráfico</h3>
-                            <h4>Municipalidad Distrital de Colquepata — RRPP</h4>
-                            <ul>
-                                <li>Identidad visual institucional: logotipos, manual de marca</li>
-                                <li>Diseño de contenido gráfico para redes sociales (Facebook, Instagram)</li>
-                                <li>Maquetación web y mejora de experiencia de usuario (UX/UI)</li>
-                                <li>Campañas municipales de concienciación cívica, salud y cultura</li>
-                            </ul>
-                        </div>
+                <div class="section-label"><span class="label-line anim-line"></span> 02 — HISTORY</div>
+                <h2 class="section-title decode-text">Experiencia</h2>
+                <div class="exp-list">
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2025</span><span class="exp-range">08/2025 — 03/2026</span></div>
+                        <div class="exp-body"><h3>Diseñador Gráfico</h3><h4><i class="fas fa-terminal blink-icon"></i> Mun. Distrital de Colquepata — RRPP</h4><p>Identidad visual institucional y manual de marca. Diseño de contenido gráfico para redes sociales. Maquetación web y UX/UI.</p></div>
                     </div>
-                    <!-- 2 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-laptop-code"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">07/2024 — 06/2025</span>
-                            <h3>Asistente Administrativo — Unidad de Informática y Sistemas</h3>
-                            <h4>Municipalidad Provincial de Paucartambo</h4>
-                            <ul>
-                                <li>Soporte técnico: equipos de cómputo, impresoras, redes y sistemas</li>
-                                <li>Monitoreo y mantenimiento de servidores e infraestructura TI</li>
-                                <li>Soporte a plataformas gubernamentales: SIAF, SIGA, SIADEG</li>
-                                <li>Gestión de usuarios en Active Directory, permisos y respaldo de datos</li>
-                                <li>Administración de la web institucional e intranet</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2024</span><span class="exp-range">07/2024 — 06/2025</span></div>
+                        <div class="exp-body"><h3>Asistente Administrativo — UIS</h3><h4><i class="fas fa-terminal blink-icon"></i> Mun. Provincial de Paucartambo</h4><p>Soporte técnico, monitoreo de servidores, SIAF/SIGA/SIADEG, Active Directory, web institucional.</p></div>
                     </div>
-                    <!-- 3 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-building"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">04/2023 — 12/2023</span>
-                            <h3>Asistente Administrativo — CIAM</h3>
-                            <h4>Municipalidad Provincial de Paucartambo</h4>
-                            <ul>
-                                <li>Atención al público y gestión de trámites</li>
-                                <li>Registro de solicitudes y documentación actualizada</li>
-                                <li>Coordinación de citas, eventos y apoyo administrativo general</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2023</span><span class="exp-range">04/2023 — 12/2023</span></div>
+                        <div class="exp-body"><h3>Asistente Administrativo — CIAM</h3><h4><i class="fas fa-terminal blink-icon"></i> Mun. Provincial de Paucartambo</h4><p>Atención al público, gestión de trámites, registro de solicitudes y coordinación de eventos.</p></div>
                     </div>
-                    <!-- 4 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-tools"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">2020 — 2024 (periodos)</span>
-                            <h3>Asistente en Reparación y Armado de Ordenadores</h3>
-                            <h4>PROSEMACO E.I.R.L. — Cusco</h4>
-                            <ul>
-                                <li>Reparación y ensamblaje de equipos informáticos</li>
-                                <li>Instalación y configuración de software</li>
-                                <li>Mantenimiento preventivo y soporte técnico a clientes</li>
-                                <li>Gestión de inventario de piezas y componentes</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2020</span><span class="exp-range">2020 — 2024</span></div>
+                        <div class="exp-body"><h3>Asistente en Reparación y Armado</h3><h4><i class="fas fa-terminal blink-icon"></i> PROSEMACO E.I.R.L. — Cusco</h4><p>Reparación y ensamblaje, instalación de software, mantenimiento preventivo.</p></div>
                     </div>
-                    <!-- 5 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-landmark"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">02/2020 — 10/2020</span>
-                            <h3>Asistente Administrativo</h3>
-                            <h4>Municipalidad de Chamaca — Cusco</h4>
-                            <ul>
-                                <li>Mantenimiento de registros y documentación organizada</li>
-                                <li>Gestión de presupuesto, suministros y equipos</li>
-                                <li>Coordinación de mantenimiento de caminos y palacio municipal</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2020</span><span class="exp-range">02/2020 — 10/2020</span></div>
+                        <div class="exp-body"><h3>Asistente Administrativo</h3><h4><i class="fas fa-terminal blink-icon"></i> Mun. de Chamaca — Cusco</h4><p>Gestión de registros, presupuesto, suministros y coordinación de mantenimiento.</p></div>
                     </div>
-                    <!-- 6 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-bullhorn"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">11/2019 — 01/2020</span>
-                            <h3>Asistente de Comunicaciones</h3>
-                            <h4>Consorcio Digitro Engerede — Lima</h4>
-                            <ul>
-                                <li>Coordinación de comunicación interna y externa</li>
-                                <li>Redacción y edición de contenido para diversos fines</li>
-                                <li>Organización de eventos y monitoreo de cobertura mediática</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2019</span><span class="exp-range">11/2019 — 01/2020</span></div>
+                        <div class="exp-body"><h3>Asistente de Comunicaciones</h3><h4><i class="fas fa-terminal blink-icon"></i> Consorcio Digitro Engerede — Lima</h4><p>Comunicación interna/externa, redacción, organización de eventos.</p></div>
                     </div>
-                    <!-- 7 -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><i class="fas fa-file-alt"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">01/2019 — 10/2019</span>
-                            <h3>Asistente Administrativo y Digitalizador</h3>
-                            <h4>Municipalidad de Colquepata — SISFOH/Cusco</h4>
-                            <ul>
-                                <li>Digitalización de documentos e ingreso de datos en sistema</li>
-                                <li>Verificación de información de hogares</li>
-                                <li>Atención al público y colaboración con el equipo SISFOH</li>
-                            </ul>
-                        </div>
+                    <div class="exp-card pulse-border">
+                        <div class="exp-date"><span class="exp-year glow-pulse">2019</span><span class="exp-range">01/2019 — 10/2019</span></div>
+                        <div class="exp-body"><h3>Asistente Admin. y Digitalizador</h3><h4><i class="fas fa-terminal blink-icon"></i> Mun. de Colquepata — SISFOH</h4><p>Digitalización de documentos, ingreso de datos, verificación y atención al público.</p></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== HABILIDADES ==================== -->
+        <!-- HABILIDADES -->
         <section id="habilidades" class="skills">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-code"></i> Competencias</span>
-                    <h2>Habilidades & Tecnologías</h2>
+                <div class="section-label"><span class="label-line anim-line"></span> 03 — ARSENAL</div>
+                <h2 class="section-title decode-text">Habilidades</h2>
+
+                <div class="skill-filters" id="skillFilters">
+                    <button class="sfbtn active" data-f="all"><i class="fas fa-border-all"></i> Todos</button>
+                    <button class="sfbtn" data-f="dev"><i class="fas fa-code"></i> Dev</button>
+                    <button class="sfbtn" data-f="design"><i class="fas fa-palette"></i> Diseño</button>
+                    <button class="sfbtn" data-f="media"><i class="fas fa-cube"></i> 3D</button>
+                    <button class="sfbtn" data-f="office"><i class="fas fa-file-excel"></i> Office</button>
+                    <button class="sfbtn" data-f="infra"><i class="fas fa-shield-alt"></i> Seguridad</button>
                 </div>
-                <div class="skills-tabs">
-                    <button class="tab-btn active" data-tab="dev"><i class="fas fa-code"></i> Desarrollo</button>
-                    <button class="tab-btn" data-tab="design"><i class="fas fa-palette"></i> Diseño</button>
-                    <button class="tab-btn" data-tab="media"><i class="fas fa-cube"></i> 3D & Media</button>
-                    <button class="tab-btn" data-tab="office"><i class="fas fa-file-excel"></i> Ofimática</button>
-                    <button class="tab-btn" data-tab="infra"><i class="fas fa-server"></i> Infraestructura</button>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fab fa-html5"></i></div><div class="sc-body"><span class="sc-name">HTML5</span><div class="sc-bar"><div class="sc-fill dev" style="width:90%"></div></div></div><span class="sc-pct">90%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fab fa-css3-alt"></i></div><div class="sc-body"><span class="sc-name">CSS3</span><div class="sc-bar"><div class="sc-fill dev" style="width:85%"></div></div></div><span class="sc-pct">85%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fab fa-js-square"></i></div><div class="sc-body"><span class="sc-name">JavaScript</span><div class="sc-bar"><div class="sc-fill dev" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fab fa-python"></i></div><div class="sc-body"><span class="sc-name">Python</span><div class="sc-bar"><div class="sc-fill dev" style="width:85%"></div></div></div><span class="sc-pct">85%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fab fa-java"></i></div><div class="sc-body"><span class="sc-name">Java</span><div class="sc-bar"><div class="sc-fill dev" style="width:65%"></div></div></div><span class="sc-pct">65%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fas fa-code"></i></div><div class="sc-body"><span class="sc-name">C#</span><div class="sc-bar"><div class="sc-fill dev" style="width:65%"></div></div></div><span class="sc-pct">65%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="dev"><div class="sc-icon dev"><i class="fas fa-chart-line"></i></div><div class="sc-body"><span class="sc-name">R</span><div class="sc-bar"><div class="sc-fill dev" style="width:60%"></div></div></div><span class="sc-pct">60%</span><div class="sc-glow dev"></div></div>
+                    <div class="skill-card" data-cat="design"><div class="sc-icon design"><i class="fas fa-image"></i></div><div class="sc-body"><span class="sc-name">Photoshop</span><div class="sc-bar"><div class="sc-fill design" style="width:90%"></div></div></div><span class="sc-pct">90%</span><div class="sc-glow design"></div></div>
+                    <div class="skill-card" data-cat="design"><div class="sc-icon design"><i class="fas fa-pen-nib"></i></div><div class="sc-body"><span class="sc-name">Illustrator</span><div class="sc-bar"><div class="sc-fill design" style="width:85%"></div></div></div><span class="sc-pct">85%</span><div class="sc-glow design"></div></div>
+                    <div class="skill-card" data-cat="design"><div class="sc-icon design"><i class="fas fa-film"></i></div><div class="sc-body"><span class="sc-name">Premiere Pro</span><div class="sc-bar"><div class="sc-fill design" style="width:85%"></div></div></div><span class="sc-pct">85%</span><div class="sc-glow design"></div></div>
+                    <div class="skill-card" data-cat="design"><div class="sc-icon design"><i class="fas fa-magic"></i></div><div class="sc-body"><span class="sc-name">After Effects</span><div class="sc-bar"><div class="sc-fill design" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow design"></div></div>
+                    <div class="skill-card" data-cat="design"><div class="sc-icon design"><i class="fas fa-palette"></i></div><div class="sc-body"><span class="sc-name">Corel Draw</span><div class="sc-bar"><div class="sc-fill design" style="width:75%"></div></div></div><span class="sc-pct">75%</span><div class="sc-glow design"></div></div>
+                    <div class="skill-card" data-cat="media"><div class="sc-icon media"><i class="fas fa-cube"></i></div><div class="sc-body"><span class="sc-name">Blender 3D</span><div class="sc-bar"><div class="sc-fill media" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow media"></div></div>
+                    <div class="skill-card" data-cat="media"><div class="sc-icon media"><i class="fas fa-gamepad"></i></div><div class="sc-body"><span class="sc-name">Unreal Engine 5</span><div class="sc-bar"><div class="sc-fill media" style="width:75%"></div></div></div><span class="sc-pct">75%</span><div class="sc-glow media"></div></div>
+                    <div class="skill-card" data-cat="media"><div class="sc-icon media"><i class="fas fa-headphones"></i></div><div class="sc-body"><span class="sc-name">Audition</span><div class="sc-bar"><div class="sc-fill media" style="width:70%"></div></div></div><span class="sc-pct">70%</span><div class="sc-glow media"></div></div>
+                    <div class="skill-card" data-cat="office"><div class="sc-icon office"><i class="fas fa-file-excel"></i></div><div class="sc-body"><span class="sc-name">Excel Avanzado</span><div class="sc-bar"><div class="sc-fill office" style="width:95%"></div></div></div><span class="sc-pct">95%</span><div class="sc-glow office"></div></div>
+                    <div class="skill-card" data-cat="office"><div class="sc-icon office"><i class="fas fa-file-word"></i></div><div class="sc-body"><span class="sc-name">Word</span><div class="sc-bar"><div class="sc-fill office" style="width:90%"></div></div></div><span class="sc-pct">90%</span><div class="sc-glow office"></div></div>
+                    <div class="skill-card" data-cat="office"><div class="sc-icon office"><i class="fas fa-file-powerpoint"></i></div><div class="sc-body"><span class="sc-name">PowerPoint</span><div class="sc-bar"><div class="sc-fill office" style="width:90%"></div></div></div><span class="sc-pct">90%</span><div class="sc-glow office"></div></div>
+                    <div class="skill-card" data-cat="office"><div class="sc-icon office"><i class="fas fa-database"></i></div><div class="sc-body"><span class="sc-name">SQL / BD</span><div class="sc-bar"><div class="sc-fill office" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow office"></div></div>
+                    <div class="skill-card" data-cat="office"><div class="sc-icon office"><i class="fab fa-google"></i></div><div class="sc-body"><span class="sc-name">Google Ads</span><div class="sc-bar"><div class="sc-fill office" style="width:75%"></div></div></div><span class="sc-pct">75%</span><div class="sc-glow office"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-shield-alt"></i></div><div class="sc-body"><span class="sc-name">Ciberseguridad</span><div class="sc-bar"><div class="sc-fill infra" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fab fa-linux"></i></div><div class="sc-body"><span class="sc-name">Kali Linux</span><div class="sc-bar"><div class="sc-fill infra" style="width:80%"></div></div></div><span class="sc-pct">80%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-network-wired"></i></div><div class="sc-body"><span class="sc-name">Redes (CCNA)</span><div class="sc-bar"><div class="sc-fill infra" style="width:70%"></div></div></div><span class="sc-pct">70%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-bug"></i></div><div class="sc-body"><span class="sc-name">Pentesting</span><div class="sc-bar"><div class="sc-fill infra" style="width:65%"></div></div></div><span class="sc-pct">65%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-users-cog"></i></div><div class="sc-body"><span class="sc-name">Active Directory</span><div class="sc-bar"><div class="sc-fill infra" style="width:75%"></div></div></div><span class="sc-pct">75%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-server"></i></div><div class="sc-body"><span class="sc-name">Servidores</span><div class="sc-bar"><div class="sc-fill infra" style="width:75%"></div></div></div><span class="sc-pct">75%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fab fa-git-alt"></i></div><div class="sc-body"><span class="sc-name">Git / GitHub</span><div class="sc-bar"><div class="sc-fill infra" style="width:85%"></div></div></div><span class="sc-pct">85%</span><div class="sc-glow infra"></div></div>
+                    <div class="skill-card" data-cat="infra"><div class="sc-icon infra"><i class="fas fa-wrench"></i></div><div class="sc-body"><span class="sc-name">Soporte TI</span><div class="sc-bar"><div class="sc-fill infra" style="width:90%"></div></div></div><span class="sc-pct">90%</span><div class="sc-glow infra"></div></div>
                 </div>
-                <div class="tab-panels">
-                    <!-- Desarrollo -->
-                    <div class="tab-panel active" id="tab-dev">
-                        <div class="skills-grid">
-                            <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS3</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-js-square"></i><span>JavaScript</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-python"></i><span>Python</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-java"></i><span>Java</span><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-code"></i><span>C#</span><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-chart-line"></i><span>R</span><div class="skill-bar"><div class="skill-fill" data-width="60"></div></div></div>
-                        </div>
-                    </div>
-                    <!-- Diseño -->
-                    <div class="tab-panel" id="tab-design">
-                        <div class="skills-grid">
-                            <div class="skill-item"><i class="fas fa-image"></i><span>Photoshop</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-pen-nib"></i><span>Illustrator</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-film"></i><span>Premiere Pro</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-magic"></i><span>After Effects</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-palette"></i><span>Corel Draw</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-                        </div>
-                    </div>
-                    <!-- 3D & Media -->
-                    <div class="tab-panel" id="tab-media">
-                        <div class="skills-grid">
-                            <div class="skill-item"><i class="fas fa-cube"></i><span>Blender 3D</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-gamepad"></i><span>Unreal Engine 5</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-headphones"></i><span>Adobe Audition</span><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
-                        </div>
-                    </div>
-                    <!-- Ofimática -->
-                    <div class="tab-panel" id="tab-office">
-                        <div class="skills-grid">
-                            <div class="skill-item"><i class="fas fa-file-excel"></i><span>Excel Avanzado</span><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-file-word"></i><span>Word</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-file-powerpoint"></i><span>PowerPoint</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-database"></i><span>SQL / BD</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-google"></i><span>Google Forms/Ads</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-                        </div>
-                    </div>
-                    <!-- Infraestructura -->
-                    <div class="tab-panel" id="tab-infra">
-                        <div class="skills-grid">
-                            <div class="skill-item"><i class="fas fa-wrench"></i><span>Soporte Técnico</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-git-alt"></i><span>Git / GitHub</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-                            <div class="skill-item"><i class="fab fa-linux"></i><span>Linux / Terminal</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-users-cog"></i><span>Active Directory</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-                            <div class="skill-item"><i class="fas fa-network-wired"></i><span>Redes & Servidores</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-                        </div>
-                    </div>
+
+                <div class="studying-banner">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Actualmente estudiando: <strong>CCNA</strong> · <strong>eJPT</strong> · <strong>OSCP</strong></span>
+                    <div class="banner-scanner"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== EDUCACIÓN ==================== -->
+        <!-- EDUCACIÓN -->
         <section id="educacion" class="education">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-graduation-cap"></i> Formación</span>
-                    <h2>Educación</h2>
-                </div>
-                <div class="edu-grid">
-                    <div class="edu-card">
-                        <div class="edu-icon"><i class="fas fa-university"></i></div>
-                        <div class="edu-info">
-                            <h3>Profesional Técnico en Desarrollo de Sistemas de Información</h3>
-                            <h4>Instituto Superior Tecnológico Khipu — Cusco</h4>
-                            <span class="edu-date">2019 — 2023</span>
-                            <p>Título otorgado a nombre de la Nación por el Ministerio de Educación del Perú.</p>
-                        </div>
-                    </div>
-                    <div class="edu-card">
-                        <div class="edu-icon"><i class="fas fa-school"></i></div>
-                        <div class="edu-info">
-                            <h3>Educación Secundaria</h3>
-                            <h4>Colegio 50456 Glorioso — Cusco</h4>
-                            <span class="edu-date">2013 — 2018</span>
-                        </div>
-                    </div>
+                <div class="section-label"><span class="label-line anim-line"></span> 04 — TRAINING</div>
+                <h2 class="section-title decode-text">Educación</h2>
+                <div class="edu-row">
+                    <div class="edu-card tilt-card glow-border"><div class="edu-year">2019 — 2023</div><h3>Profesional Técnico en Desarrollo de Sistemas de Información</h3><h4>Instituto Superior Tecnológico Khipu — Cusco</h4><p>Título otorgado a nombre de la Nación por el Ministerio de Educación.</p></div>
+                    <div class="edu-card tilt-card glow-border"><div class="edu-year">2013 — 2018</div><h3>Educación Secundaria</h3><h4>Colegio 50456 Glorioso — Cusco</h4></div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== CERTIFICACIONES ==================== -->
-        <section id="certificaciones" class="certifications">
+        <!-- CERTIFICACIONES -->
+        <section id="certificaciones" class="certs">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-certificate"></i> Formación Continua</span>
-                    <h2>Certificaciones</h2>
-                </div>
-                <div class="cert-grid">
-                    <div class="cert-card"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>SQL Server — Implementación de BD</h3><p>PUCP / INFOPUCP</p><div class="cert-meta"><span>24h</span><span>2022</span><span>Nota: 20</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>Ciencia de Datos con Python</h3><p>TECSUP</p><div class="cert-meta"><span>20h</span><span>2016</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-office"><i class="fas fa-file-excel"></i></span><h3>Ofimática Básico a Avanzado</h3><p>CIBERTEC</p><div class="cert-meta"><span>300h</span><span>2020</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-gov"><i class="fas fa-landmark"></i></span><h3>SISFOH — Sistema de Focalización de Hogares</h3><p>ENCAP</p><div class="cert-meta"><span>120h</span><span>2024</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-gov"><i class="fas fa-landmark"></i></span><h3>Ley de Contrataciones del Estado</h3><p>CP Gestiona Perú</p><div class="cert-meta"><span>92h</span><span>2023</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-design"><i class="fas fa-palette"></i></span><h3>Blender 3.X — Modelado y Texturizado</h3><p>Udemy</p><div class="cert-meta"><span>51h</span><span>2023</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-design"><i class="fas fa-palette"></i></span><h3>Unreal Engine 5 y Blender</h3><p>Udemy</p><div class="cert-meta"><span>37.5h</span><span>2023</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-design"><i class="fas fa-palette"></i></span><h3>After Effects CC — Efectos Especiales</h3><p>Udemy</p><div class="cert-meta"><span>27.5h</span><span>2022</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>Inteligencia Artificial con IBM Watson</h3><p>Platzi</p><div class="cert-meta"><span>26h</span><span>2022</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>Frontend Developer</h3><p>Platzi</p><div class="cert-meta"><span>15h</span><span>2024</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-security"><i class="fas fa-shield-alt"></i></span><h3>Ciberseguridad en el Entorno Educativo</h3><p>Fundación Telefónica</p><div class="cert-meta"><span>30h</span><span>2022</span></div></div>
-                    <div class="cert-card"><span class="cert-badge cert-lang"><i class="fas fa-language"></i></span><h3>Quechua Rimanakusun Nivel 3</h3><p>PUCP — Pontificia Universidad Católica</p><div class="cert-meta"><span>2023</span></div></div>
-                    <!-- Hidden certs -->
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-security"><i class="fas fa-shield-alt"></i></span><h3>Seguridad en Internet</h3><p>Fundación Telefónica</p><div class="cert-meta"><span>8h</span><span>2022</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-office"><i class="fas fa-file-excel"></i></span><h3>Excel: Básico a Avanzado con Macros</h3><p>Platzi — 6 cursos</p><div class="cert-meta"><span>73h</span><span>2023</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-office"><i class="fas fa-file-excel"></i></span><h3>Gestión de Documentos con Word</h3><p>Platzi</p><div class="cert-meta"><span>16h</span><span>2022</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>Fundamentos de Ingeniería de Software</h3><p>Platzi</p><div class="cert-meta"><span>16h</span><span>2023</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>Google Analytics 4</h3><p>Platzi</p><div class="cert-meta"><span>12h</span><span>2024</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-code"><i class="fas fa-code"></i></span><h3>IA para Content Marketing</h3><p>Platzi</p><div class="cert-meta"><span>9h</span><span>2024</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-security"><i class="fas fa-shield-alt"></i></span><h3>Ciberseguridad — Prevenir Ataques</h3><p>Platzi</p><div class="cert-meta"><span>3h</span><span>2024</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-office"><i class="fas fa-file-excel"></i></span><h3>Excel VBA — Formularios de Registro</h3><p>Cámara de Comercio Exterior</p><div class="cert-meta"><span>2022</span></div></div>
-                    <div class="cert-card cert-hidden"><span class="cert-badge cert-lang"><i class="fas fa-language"></i></span><h3>Quechua Qosqo Qollao — Intermedio</h3><p>CEPROCCAP Perú</p><div class="cert-meta"><span>2021</span></div></div>
-                </div>
-                <button class="btn btn-outline btn-toggle-certs" id="toggleCerts">
-                    <i class="fas fa-chevron-down"></i> Ver todos los certificados
-                </button>
+                <div class="section-label"><span class="label-line anim-line"></span> 05 — CERTIFICATES</div>
+                <h2 class="section-title decode-text">Certificaciones</h2>
+            </div>
+            <div class="marquee-wrapper">
+                <div class="marquee-row"><div class="marquee-track">
+                    <div class="mq-item"><i class="fas fa-database"></i><strong>SQL Server — Impl. BD</strong><span>PUCP · 24h</span></div>
+                    <div class="mq-item"><i class="fab fa-python"></i><strong>Ciencia de Datos Python</strong><span>TECSUP · 20h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-excel"></i><strong>Ofimática Completa</strong><span>CIBERTEC · 300h</span></div>
+                    <div class="mq-item"><i class="fas fa-landmark"></i><strong>SISFOH</strong><span>ENCAP · 120h</span></div>
+                    <div class="mq-item"><i class="fas fa-gavel"></i><strong>Ley de Contrataciones</strong><span>CP Gestiona · 92h</span></div>
+                    <div class="mq-item"><i class="fas fa-cube"></i><strong>Blender 3.X</strong><span>Udemy · 51h</span></div>
+                    <div class="mq-item"><i class="fas fa-magic"></i><strong>After Effects CC</strong><span>Udemy · 27.5h</span></div>
+                    <div class="mq-item"><i class="fas fa-robot"></i><strong>IA con IBM Watson</strong><span>Platzi · 26h</span></div>
+                    <div class="mq-item"><i class="fas fa-code"></i><strong>Frontend Developer</strong><span>Platzi · 15h</span></div>
+                    <div class="mq-item"><i class="fas fa-shield-alt"></i><strong>Ciberseguridad</strong><span>Fund. Telefónica · 30h</span></div>
+                    <div class="mq-item"><i class="fas fa-language"></i><strong>Quechua Nivel 3</strong><span>PUCP</span></div>
+                    <div class="mq-item"><i class="fas fa-database"></i><strong>SQL Server — Impl. BD</strong><span>PUCP · 24h</span></div>
+                    <div class="mq-item"><i class="fab fa-python"></i><strong>Ciencia de Datos Python</strong><span>TECSUP · 20h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-excel"></i><strong>Ofimática Completa</strong><span>CIBERTEC · 300h</span></div>
+                    <div class="mq-item"><i class="fas fa-landmark"></i><strong>SISFOH</strong><span>ENCAP · 120h</span></div>
+                    <div class="mq-item"><i class="fas fa-gavel"></i><strong>Ley de Contrataciones</strong><span>CP Gestiona · 92h</span></div>
+                    <div class="mq-item"><i class="fas fa-cube"></i><strong>Blender 3.X</strong><span>Udemy · 51h</span></div>
+                    <div class="mq-item"><i class="fas fa-magic"></i><strong>After Effects CC</strong><span>Udemy · 27.5h</span></div>
+                    <div class="mq-item"><i class="fas fa-robot"></i><strong>IA con IBM Watson</strong><span>Platzi · 26h</span></div>
+                    <div class="mq-item"><i class="fas fa-code"></i><strong>Frontend Developer</strong><span>Platzi · 15h</span></div>
+                    <div class="mq-item"><i class="fas fa-shield-alt"></i><strong>Ciberseguridad</strong><span>Fund. Telefónica · 30h</span></div>
+                    <div class="mq-item"><i class="fas fa-language"></i><strong>Quechua Nivel 3</strong><span>PUCP</span></div>
+                </div></div>
+                <div class="marquee-row reverse"><div class="marquee-track">
+                    <div class="mq-item"><i class="fas fa-gamepad"></i><strong>Unreal Engine 5</strong><span>Udemy · 37.5h</span></div>
+                    <div class="mq-item"><i class="fas fa-shield-alt"></i><strong>Seguridad Internet</strong><span>Fund. Telefónica</span></div>
+                    <div class="mq-item"><i class="fas fa-file-excel"></i><strong>Excel+Macros (6 cursos)</strong><span>Platzi · 73h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-word"></i><strong>Gestión Documentos</strong><span>Platzi · 16h</span></div>
+                    <div class="mq-item"><i class="fas fa-cogs"></i><strong>Fund. Ing. Software</strong><span>Platzi · 16h</span></div>
+                    <div class="mq-item"><i class="fas fa-chart-bar"></i><strong>Google Analytics 4</strong><span>Platzi · 12h</span></div>
+                    <div class="mq-item"><i class="fas fa-brain"></i><strong>IA Content Marketing</strong><span>Platzi · 9h</span></div>
+                    <div class="mq-item"><i class="fas fa-lock"></i><strong>Ciberseguridad</strong><span>Platzi · 3h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-code"></i><strong>Excel VBA</strong><span>Cám. Comercio</span></div>
+                    <div class="mq-item"><i class="fas fa-language"></i><strong>Quechua Intermedio</strong><span>CEPROCCAP</span></div>
+                    <div class="mq-item"><i class="fas fa-gamepad"></i><strong>Unreal Engine 5</strong><span>Udemy · 37.5h</span></div>
+                    <div class="mq-item"><i class="fas fa-shield-alt"></i><strong>Seguridad Internet</strong><span>Fund. Telefónica</span></div>
+                    <div class="mq-item"><i class="fas fa-file-excel"></i><strong>Excel+Macros (6 cursos)</strong><span>Platzi · 73h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-word"></i><strong>Gestión Documentos</strong><span>Platzi · 16h</span></div>
+                    <div class="mq-item"><i class="fas fa-cogs"></i><strong>Fund. Ing. Software</strong><span>Platzi · 16h</span></div>
+                    <div class="mq-item"><i class="fas fa-chart-bar"></i><strong>Google Analytics 4</strong><span>Platzi · 12h</span></div>
+                    <div class="mq-item"><i class="fas fa-brain"></i><strong>IA Content Marketing</strong><span>Platzi · 9h</span></div>
+                    <div class="mq-item"><i class="fas fa-lock"></i><strong>Ciberseguridad</strong><span>Platzi · 3h</span></div>
+                    <div class="mq-item"><i class="fas fa-file-code"></i><strong>Excel VBA</strong><span>Cám. Comercio</span></div>
+                    <div class="mq-item"><i class="fas fa-language"></i><strong>Quechua Intermedio</strong><span>CEPROCCAP</span></div>
+                </div></div>
             </div>
         </section>
 
-        <!-- ==================== PROYECTOS ==================== -->
+        <!-- PROYECTOS -->
         <section id="proyectos" class="projects">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-folder-open"></i> Portafolio</span>
-                    <h2>Proyectos Destacados</h2>
-                </div>
+                <div class="section-label"><span class="label-line anim-line"></span> 06 — EXPLOITS</div>
+                <h2 class="section-title decode-text">Proyectos</h2>
                 <div class="projects-grid">
-                    <article class="project-card" data-modal="modal-1">
-                        <div class="project-image">
-                            <img src="./IMAGES/proyecto1.jpg" alt="Chatbot de Matemáticas" loading="lazy">
-                            <div class="project-overlay">
-                                <div class="project-tags">
-                                    <span>Python</span><span>Telegram API</span><span>IA</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Chatbot Avanzado de Matemáticas</h3>
-                            <p>Bot inteligente para Telegram con fórmulas matemáticas interactivas y ayuda educativa.</p>
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary open-modal"><i class="fas fa-eye"></i> Detalles</button>
-                                <a href="https://github.com/alvaro1-2" class="btn btn-sm btn-ghost" target="_blank" rel="noopener"><i class="fab fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project-card" data-modal="modal-2">
-                        <div class="project-image">
-                            <img src="./IMAGES/proyecto2.jpg" alt="Juego de Nutrición" loading="lazy">
-                            <div class="project-overlay">
-                                <div class="project-tags">
-                                    <span>Python</span><span>Pygame</span><span>Educativo</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Nutrición Saludable — Juego Educativo</h3>
-                            <p>Videojuego que promueve hábitos alimenticios saludables con mecánicas divertidas.</p>
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary open-modal"><i class="fas fa-eye"></i> Detalles</button>
-                                <a href="https://github.com/alvaro1-2" class="btn btn-sm btn-ghost" target="_blank" rel="noopener"><i class="fab fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project-card" data-modal="modal-3">
-                        <div class="project-image">
-                            <img src="./IMAGES/proyecto3.jpg" alt="Paucartambo Web" loading="lazy">
-                            <div class="project-overlay">
-                                <div class="project-tags">
-                                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Paucartambo — Pueblo con Encanto</h3>
-                            <p>Sitio web moderno para promover el turismo cultural de Paucartambo.</p>
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary open-modal"><i class="fas fa-eye"></i> Detalles</button>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project-card" data-modal="modal-4">
-                        <div class="project-image">
-                            <img src="./IMAGES/proyecto4.jpg" alt="Festividad Virgen del Carmen" loading="lazy">
-                            <div class="project-overlay">
-                                <div class="project-tags">
-                                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Festividad Virgen del Carmen 2025</h3>
-                            <p>Página web con cronograma, mapas interactivos y recursos turísticos.</p>
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary open-modal"><i class="fas fa-eye"></i> Detalles</button>
-                                <a href="https://cronogramavirgendelcarmen.netlify.app" class="btn btn-sm btn-ghost" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Visitar</a>
-                            </div>
-                        </div>
-                    </article>
+                    <article class="project-card tilt-card glow-border" data-modal="modal-1"><div class="pj-img"><img src="./IMAGES/proyecto1.jpg" alt="Chatbot" loading="lazy"><div class="pj-overlay"><i class="fas fa-crosshairs spin-slow"></i><span>ACCEDER</span></div></div><div class="pj-info"><div class="pj-tags"><span>Python</span><span>Telegram</span><span>IA</span></div><h3>Chatbot de Matemáticas</h3><p>Bot inteligente con fórmulas interactivas.</p><div class="pj-actions"><button class="btn btn-matrix btn-sm open-modal"><i class="fas fa-eye"></i> <span>Detalles</span></button><a href="https://github.com/alvaro1-2" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></div></div></article>
+                    <article class="project-card tilt-card glow-border" data-modal="modal-2"><div class="pj-img"><img src="./IMAGES/proyecto2.jpg" alt="Nutrición" loading="lazy"><div class="pj-overlay"><i class="fas fa-crosshairs spin-slow"></i><span>ACCEDER</span></div></div><div class="pj-info"><div class="pj-tags"><span>Python</span><span>Pygame</span><span>Edu</span></div><h3>Nutrición Saludable</h3><p>Juego educativo sobre hábitos alimenticios.</p><div class="pj-actions"><button class="btn btn-matrix btn-sm open-modal"><i class="fas fa-eye"></i> <span>Detalles</span></button><a href="https://github.com/alvaro1-2" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></div></div></article>
+                    <article class="project-card tilt-card glow-border" data-modal="modal-3"><div class="pj-img"><img src="./IMAGES/proyecto3.jpg" alt="Paucartambo" loading="lazy"><div class="pj-overlay"><i class="fas fa-crosshairs spin-slow"></i><span>ACCEDER</span></div></div><div class="pj-info"><div class="pj-tags"><span>HTML5</span><span>CSS3</span><span>JS</span></div><h3>Paucartambo Web</h3><p>Web turística cultural de Paucartambo.</p><div class="pj-actions"><button class="btn btn-matrix btn-sm open-modal"><i class="fas fa-eye"></i> <span>Detalles</span></button></div></div></article>
+                    <article class="project-card tilt-card glow-border" data-modal="modal-4"><div class="pj-img"><img src="./IMAGES/proyecto4.jpg" alt="Virgen del Carmen" loading="lazy"><div class="pj-overlay"><i class="fas fa-crosshairs spin-slow"></i><span>ACCEDER</span></div></div><div class="pj-info"><div class="pj-tags"><span>HTML5</span><span>CSS3</span><span>JS</span></div><h3>Virgen del Carmen 2025</h3><p>Cronograma y mapas interactivos.</p><div class="pj-actions"><button class="btn btn-matrix btn-sm open-modal"><i class="fas fa-eye"></i> <span>Detalles</span></button><a href="https://cronogramavirgendelcarmen.netlify.app" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div></div></article>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== CONTACTO ==================== -->
+        <!-- CONTACTO -->
         <section id="contacto" class="contact">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag"><i class="fas fa-paper-plane"></i> Hablemos</span>
-                    <h2>Contacto</h2>
-                </div>
-                <div class="contact-grid">
+                <div class="section-label"><span class="label-line anim-line"></span> 07 — CONNECT</div>
+                <h2 class="section-title decode-text">Contacto</h2>
+                <div class="contact-layout">
                     <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <input type="text" name="nombre" placeholder="Tu nombre" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="email" placeholder="Tu email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" name="asunto" placeholder="Asunto">
-                        </div>
-                        <div class="form-group">
-                            <textarea name="mensaje" rows="5" placeholder="Tu mensaje..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">
-                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
-                        </button>
+                        <div class="input-wrap"><input type="text" name="nombre" placeholder=" " required><label>Nombre</label><div class="input-glow"></div></div>
+                        <div class="input-wrap"><input type="email" name="email" placeholder=" " required><label>Email</label><div class="input-glow"></div></div>
+                        <div class="input-wrap"><input type="text" name="asunto" placeholder=" "><label>Asunto</label><div class="input-glow"></div></div>
+                        <div class="input-wrap"><textarea name="mensaje" rows="4" placeholder=" " required></textarea><label>Mensaje</label><div class="input-glow"></div></div>
+                        <button type="submit" class="btn btn-matrix btn-full magnetic"><i class="fas fa-paper-plane"></i> <span>Enviar Mensaje</span></button>
                     </form>
                     <div class="contact-info">
-                        <div class="contact-item">
-                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                            <div><strong>Teléfono</strong><span>+51 900 247 055 / +51 950 385 884</span></div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                            <div><strong>Email</strong><span>nelsonalvaj@gmail.com</span></div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div><strong>Ubicación</strong><span>Cusco, Paucartambo, Colquepata, Perú</span></div>
-                        </div>
-                        <div class="contact-availability">
-                            <span class="avail-dot"></span>
-                            Disponibilidad Inmediata
-                        </div>
-                        <div class="contact-socials">
-                            <a href="https://web.facebook.com/ALVARONELSONJ" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="https://www.linkedin.com/in/nelson-alvaro-alvaro-2142a614b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://github.com/alvaro1-2" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://wa.me/+51900247055" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <div class="ci-card pulse-border"><i class="fas fa-phone blink-icon"></i><div><strong>Teléfono</strong><span>+51 900 247 055</span><span>+51 950 385 884</span></div></div>
+                        <div class="ci-card pulse-border"><i class="fas fa-envelope blink-icon"></i><div><strong>Email</strong><span>nelsonalvaj@gmail.com</span></div></div>
+                        <div class="ci-card pulse-border"><i class="fas fa-map-marker-alt blink-icon"></i><div><strong>Ubicación</strong><span>Cusco, Paucartambo, Perú</span></div></div>
+                        <div class="ci-socials">
+                            <a href="https://web.facebook.com/ALVARONELSONJ" target="_blank" rel="noopener" class="social-bounce"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.linkedin.com/in/nelson-alvaro-alvaro-2142a614b" target="_blank" rel="noopener" class="social-bounce"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/alvaro1-2" target="_blank" rel="noopener" class="social-bounce"><i class="fab fa-github"></i></a>
+                            <a href="https://wa.me/+51900247055" target="_blank" rel="noopener" class="social-bounce"><i class="fab fa-whatsapp"></i></a>
                         </div>
                     </div>
                 </div>
@@ -559,105 +314,14 @@
         </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#inicio" class="nav-logo">nelson<span>.dev</span></a>
-                    <p>Técnico en Desarrollo de Sistemas de Información y Diseñador Gráfico. Cusco, Perú.</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Navegación</h4>
-                    <ul>
-                        <li><a href="#sobre-mi">Sobre mí</a></li>
-                        <li><a href="#experiencia">Experiencia</a></li>
-                        <li><a href="#habilidades">Habilidades</a></li>
-                        <li><a href="#proyectos">Proyectos</a></li>
-                        <li><a href="#contacto">Contacto</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contacto</h4>
-                    <p><i class="fas fa-envelope"></i> nelsonalvaj@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +51 900 247 055</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Cusco, Perú</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Nelson Alvaro. Todos los derechos reservados.</p>
-                <p>Hecho con <i class="fas fa-heart"></i> en Perú</p>
-            </div>
-        </div>
-    </footer>
+    <footer><div class="container footer-bar"><p>&copy; 2026 Nelson Alvaro · Cusco, Perú</p><p>Hecho con <i class="fas fa-heart neon-red pulse-icon"></i> y mucho <i class="fas fa-coffee neon-green pulse-icon"></i></p></div></footer>
 
-    <!-- ==================== MODALS ==================== -->
-    <div id="modal-1" class="modal">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <h2>Chatbot Avanzado de Matemáticas</h2>
-            <div class="modal-tags"><span>Python</span><span>Telegram API</span><span>Pillow</span><span>IA</span></div>
-            <p>Bot inteligente desarrollado para Telegram que proporciona fórmulas matemáticas y ayuda educativa interactiva con respuestas visuales generadas automáticamente.</p>
-            <h4>Características</h4>
-            <ul>
-                <li>Menús interactivos con botones dinámicos</li>
-                <li>Generación automática de imágenes con fórmulas</li>
-                <li>Áreas: Álgebra, Trigonometría, Aritmética y Geometría</li>
-                <li>Sistema de reinicio automático para alta disponibilidad</li>
-            </ul>
-        </div>
-    </div>
-    <div id="modal-2" class="modal">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <h2>Nutrición Saludable — Juego Educativo</h2>
-            <div class="modal-tags"><span>Python</span><span>Pygame 2.0</span><span>Educación</span></div>
-            <p>Videojuego educativo innovador que combina entretenimiento con aprendizaje sobre nutrición saludable mediante mecánicas gamificadas.</p>
-            <h4>Características</h4>
-            <ul>
-                <li>Control simple y responsive para todas las edades</li>
-                <li>Sistema de puntuación por alimentos saludables</li>
-                <li>Múltiples niveles con dificultad progresiva</li>
-                <li>Animaciones fluidas y efectos de partículas</li>
-            </ul>
-        </div>
-    </div>
-    <div id="modal-3" class="modal">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <h2>Paucartambo — Pueblo con Encanto</h2>
-            <div class="modal-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
-            <p>Sitio web moderno y responsivo para promover el turismo cultural de Paucartambo, reconocido por la OMT como uno de los "Mejores Pueblos Turísticos del Mundo" en 2023.</p>
-            <h4>Características</h4>
-            <ul>
-                <li>Diseño responsivo para todos los dispositivos</li>
-                <li>Animaciones modernas con CSS3 y JavaScript</li>
-                <li>Galerías de imágenes y videos de alta calidad</li>
-                <li>SEO optimizado</li>
-            </ul>
-        </div>
-    </div>
-    <div id="modal-4" class="modal">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <h2>Festividad Virgen del Carmen 2025</h2>
-            <div class="modal-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Netlify</span></div>
-            <p>Sitio web desarrollado para la Municipalidad Provincial de Paucartambo con información del programa, lugares turísticos, danzas y mapas interactivos.</p>
-            <h4>Características</h4>
-            <ul>
-                <li>Botones de acceso rápido a información clave</li>
-                <li>Mapas interactivos de tránsito y lugares</li>
-                <li>Optimización para dispositivos móviles</li>
-                <li>Desplegado en Netlify</li>
-            </ul>
-            <a href="https://cronogramavirgendelcarmen.netlify.app" class="btn btn-primary btn-sm" target="_blank" rel="noopener" style="margin-top:1rem"><i class="fas fa-external-link-alt"></i> Visitar</a>
-        </div>
-    </div>
+    <div id="modal-1" class="modal"><div class="modal-box"><button class="modal-x">&times;</button><h2>Chatbot Avanzado de Matemáticas</h2><div class="mtags"><span>Python</span><span>Telegram API</span><span>Pillow</span><span>IA</span></div><p>Bot inteligente para Telegram con fórmulas matemáticas y ayuda educativa interactiva.</p><h4>Features</h4><ul><li>Menús interactivos con botones dinámicos</li><li>Generación automática de imágenes con fórmulas</li><li>Álgebra, Trigonometría, Aritmética, Geometría</li><li>Sistema de reinicio automático</li></ul></div></div>
+    <div id="modal-2" class="modal"><div class="modal-box"><button class="modal-x">&times;</button><h2>Nutrición Saludable</h2><div class="mtags"><span>Python</span><span>Pygame 2.0</span><span>Educación</span></div><p>Videojuego educativo sobre nutrición saludable.</p><h4>Features</h4><ul><li>Control responsive</li><li>Sistema de puntuación</li><li>Niveles progresivos</li><li>Animaciones y partículas</li></ul></div></div>
+    <div id="modal-3" class="modal"><div class="modal-box"><button class="modal-x">&times;</button><h2>Paucartambo — Pueblo con Encanto</h2><div class="mtags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div><p>Web turística para Paucartambo, "Mejor Pueblo Turístico del Mundo" 2023.</p><h4>Features</h4><ul><li>Diseño responsivo</li><li>Animaciones modernas</li><li>Galerías HD</li><li>SEO optimizado</li></ul></div></div>
+    <div id="modal-4" class="modal"><div class="modal-box"><button class="modal-x">&times;</button><h2>Festividad Virgen del Carmen 2025</h2><div class="mtags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div><p>Programa, danzas y mapas interactivos.</p><h4>Features</h4><ul><li>Acceso rápido</li><li>Mapas interactivos</li><li>Optimización móvil</li><li>Netlify deploy</li></ul><a href="https://cronogramavirgendelcarmen.netlify.app" class="btn btn-matrix btn-sm" target="_blank" rel="noopener" style="margin-top:1rem"><i class="fas fa-external-link-alt"></i> <span>Visitar</span></a></div></div>
 
-    <!-- Toast Notifications -->
     <div id="toast-container"></div>
-
-    <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="./JAVASCRIPT/script.js"></script>
